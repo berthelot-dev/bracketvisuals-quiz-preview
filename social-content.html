@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Content Calendar — Bracket Visuals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0E1A;color:#F1F5F9;font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 20% 30%,rgba(0,207,255,0.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(99,102,241,0.06) 0%,transparent 50%);background-attachment:fixed}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+a{color:#00CFFF;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:900px;margin:0 auto;padding:48px 24px}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:#64748B;font-size:14px;margin-bottom:40px;transition:color 0.2s}
+.back-link:hover{color:#00CFFF;text-decoration:none}
+.page-header{margin-bottom:56px}
+.eyebrow{display:inline-block;padding:4px 12px;background:rgba(0,207,255,0.1);color:#00CFFF;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;border-radius:6px;border:1px solid rgba(0,207,255,0.2);margin-bottom:16px}
+.page-header h1{font-size:2.25rem;font-weight:700;color:#F1F5F9;letter-spacing:-0.02em;margin-bottom:12px}
+.page-header p{font-size:1rem;color:#94A3B8}
+.section{margin-bottom:56px}
+.section h2{font-size:1.375rem;font-weight:700;color:#F1F5F9;margin-bottom:8px}
+.section .desc{font-size:14px;color:#64748B;margin-bottom:24px}
+.pillar-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.pillar-card{padding:22px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px}
+.pillar-num{font-size:11px;font-weight:700;color:#00CFFF;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px}
+.pillar-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.0625rem;font-weight:600;color:#F1F5F9;margin-bottom:8px}
+.pillar-card p{font-size:13px;color:#94A3B8;line-height:1.6;margin-bottom:10px}
+.pillar-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pillar-tag{font-size:11px;padding:2px 8px;border-radius:4px;background:rgba(99,102,241,0.1);color:#818CF8;border:1px solid rgba(99,102,241,0.2)}
+.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.platform-card{padding:20px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:12px}
+.platform-name{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:#00CFFF;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
+.platform-card h3{font-family:'Space Grotesk',sans-serif;font-size:0.9375rem;font-weight:600;color:#F1F5F9;margin-bottom:8px}
+.platform-card p{font-size:13px;color:#94A3B8;margin-bottom:10px}
+.platform-card ul{list-style:none;font-size:13px;color:#94A3B8}
+.platform-card ul li{padding:3px 0;padding-left:12px;position:relative}
+.platform-card ul li::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:#00CFFF}
+.week-card{margin-bottom:24px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden}
+.week-header{padding:14px 20px;background:rgba(0,207,255,0.06);border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:14px}
+.week-label{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:#00CFFF}
+.week-theme{font-size:13px;color:#94A3B8}
+.week-body{padding:0}
+.post-row{display:grid;grid-template-columns:100px 80px 1fr;gap:0;border-bottom:1px solid rgba(255,255,255,0.04);align-items:start}
+.post-row:last-child{border-bottom:none}
+.post-day{padding:12px 16px;font-size:12px;font-weight:600;color:#64748B;border-right:1px solid rgba(255,255,255,0.04)}
+.post-platform{padding:12px 12px;font-size:11px;font-weight:700;color:#818CF8;text-transform:uppercase;letter-spacing:0.05em;border-right:1px solid rgba(255,255,255,0.04)}
+.post-content{padding:12px 16px}
+.post-title{font-size:13px;font-weight:500;color:#F1F5F9;margin-bottom:3px}
+.post-desc{font-size:12px;color:#64748B;line-height:1.5}
+@media(max-width:640px){.pillar-grid{grid-template-columns:1fr}.platform-grid{grid-template-columns:1fr}.post-row{grid-template-columns:80px 1fr}.post-platform{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">&#8592; Back to Preview Index</a>
+
+  <div class="page-header">
+    <div class="eyebrow">Social Content Calendar</div>
+    <h1>30-Day Content Calendar and Platform Strategy</h1>
+    <p>Content pillars, platform strategy, and a week-by-week post plan built around the Bracket Visuals quiz funnel and audience segments.</p>
+  </div>
+
+  <!-- CONTENT PILLARS -->
+  <div class="section">
+    <h2>4 Content Pillars</h2>
+    <div class="desc">Each pillar maps to a keyword cluster from the market research and a primary audience segment. Content from all four pillars drives quiz funnel traffic.</div>
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div class="pillar-num">Pillar 1</div>
+        <h3>Tournament Education</h3>
+        <p>How-to guides, bracket format explainers, beginner resources. Targets cold-temperature audiences who are learning how to run events. Captures informational search intent.</p>
+        <div class="pillar-tags"><span class="pillar-tag">how-to guides</span><span class="pillar-tag">bracket formats</span><span class="pillar-tag">beginner</span><span class="pillar-tag">cold nurture</span></div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">Pillar 2</div>
+        <h3>Production and Visual Quality</h3>
+        <p>Showcase the visual difference between amateur and professional brackets. OBS integrations, streaming overlays, branded bracket showcases. Targets broadcast pros and stream-adjacent audiences.</p>
+        <div class="pillar-tags"><span class="pillar-tag">esports production</span><span class="pillar-tag">streaming</span><span class="pillar-tag">OBS</span><span class="pillar-tag">hot activation</span></div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">Pillar 3</div>
+        <h3>Organizer Efficiency and Time Savings</h3>
+        <p>Templates, CSV import, automated advancement, time comparison content. Targets warm-temperature repeat organizers who know the time cost of manual setup. Direct ROI framing.</p>
+        <div class="pillar-tags"><span class="pillar-tag">templates</span><span class="pillar-tag">time savings</span><span class="pillar-tag">workflow</span><span class="pillar-tag">warm activation</span></div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">Pillar 4</div>
+        <h3>Community and Participant Experience</h3>
+        <p>Shareable brackets, community engagement, Discord integration, school and corporate event showcases. Targets community builders and education organizers. Emotional and aspirational framing.</p>
+        <div class="pillar-tags"><span class="pillar-tag">community</span><span class="pillar-tag">Discord</span><span class="pillar-tag">participant experience</span><span class="pillar-tag">school events</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATFORM STRATEGY -->
+  <div class="section">
+    <h2>Platform Strategy</h2>
+    <div class="desc">Each platform serves a different part of the organizer audience. Concentrate effort on LinkedIn for B2B/corporate, Twitter/X for esports, and YouTube for education and community segments.</div>
+    <div class="platform-grid">
+      <div class="platform-card">
+        <div class="platform-name">LinkedIn</div>
+        <h3>B2B and Corporate Coordinators</h3>
+        <p>Target HR managers, employee engagement coordinators, and league administrators. Post frequency: 3-4x/week. Best content: time savings data, before/after comparisons, corporate event templates.</p>
+        <ul>
+          <li>Carousel posts: "5 bracket mistakes corporate events make"</li>
+          <li>Static posts: ROI framing (hours saved per event)</li>
+          <li>Article: "How to run a company tournament that impresses leadership"</li>
+          <li>Quiz funnel link in every 3rd post CTA</li>
+        </ul>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">Twitter / X</div>
+        <h3>Esports and Broadcast Pros</h3>
+        <p>Target esports organizers, streamers, and FGC community managers. Post frequency: 5-7x/week. Best content: production tips, OBS integration showcases, real-time event threads.</p>
+        <ul>
+          <li>Live event threads during notable tournaments</li>
+          <li>Technical tips: "OBS bracket overlay setup in 3 steps"</li>
+          <li>Reaction content: "This is what a bad bracket looks like on stream"</li>
+          <li>Quiz link in bio + weekly quiz reminder tweets</li>
+        </ul>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">Instagram</div>
+        <h3>Visual Showcase and Community</h3>
+        <p>Visual-first content showing bracket designs, event setups, and community moments. Post frequency: 4-5x/week. Best content: bracket design showcases, Reels with event production tips.</p>
+        <ul>
+          <li>Reels: "Watch this bracket set up in 60 seconds"</li>
+          <li>Stories: Quiz link sticker with "What organizer are you?"</li>
+          <li>Carousels: "5 bracket styles for different events"</li>
+          <li>User-generated content from organizer events</li>
+        </ul>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">YouTube</div>
+        <h3>Education and Long-Form How-To</h3>
+        <p>Tutorial videos, format guides, and event setup walkthroughs. Frequency: 1-2x/week. Best content: "How to set up your first tournament" style guides targeting beginners.</p>
+        <ul>
+          <li>"How to run a school tournament for free" (cold/education target)</li>
+          <li>"Set up a bracket in 15 minutes" speed tutorial</li>
+          <li>"Discord tournament bracket — complete setup guide"</li>
+          <li>Quiz link in description of every video</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 30-DAY CALENDAR -->
+  <div class="section">
+    <h2>30-Day Content Calendar</h2>
+    <div class="desc">Four weeks of content mapped to pillars and platforms. Each week has a theme. Rotate pillars to maintain audience interest across all segments.</div>
+
+    <div class="week-card">
+      <div class="week-header">
+        <span class="week-label">Week 1</span>
+        <span class="week-theme">Theme: Introduction and Quiz Launch</span>
+      </div>
+      <div class="week-body">
+        <div class="post-row"><div class="post-day">Mon</div><div class="post-platform">LinkedIn</div><div class="post-content"><div class="post-title">Quiz launch announcement</div><div class="post-desc">Introduce the organizer quiz. "We built a 7-question quiz that identifies your organizer type and the exact features built for your setup. Take it here."</div></div></div>
+        <div class="post-row"><div class="post-day">Tue</div><div class="post-platform">Twitter/X</div><div class="post-content"><div class="post-title">Hot take: "Your bracket is part of your broadcast"</div><div class="post-desc">Short thread on why production-quality brackets matter for live esports streams. End with quiz CTA.</div></div></div>
+        <div class="post-row"><div class="post-day">Wed</div><div class="post-platform">Instagram</div><div class="post-content"><div class="post-title">Bracket design showcase Reel</div><div class="post-desc">"Watch this corporate tournament bracket go from spreadsheet to professional in 60 seconds." Link to quiz in bio.</div></div></div>
+        <div class="post-row"><div class="post-day">Thu</div><div class="post-platform">YouTube</div><div class="post-content"><div class="post-title">Video: "5 types of tournament organizers — which one are you?"</div><div class="post-desc">Walk through all 5 profiles from the quiz. Link to quiz in description. 5-8 minute runtime.</div></div></div>
+        <div class="post-row"><div class="post-day">Fri</div><div class="post-platform">LinkedIn</div><div class="post-content"><div class="post-title">Pillar 3: Time savings data point</div><div class="post-desc">"Most league commissioners spend 4+ hours setting up each event. Here is what that costs annually — and how to get it back."</div></div></div>
+        <div class="post-row"><div class="post-day">Sat</div><div class="post-platform">Twitter/X</div><div class="post-content"><div class="post-title">Community post: "Show us your tournament bracket"</div><div class="post-desc">Engagement post asking organizers to share their current bracket setup. Respond and engage. Build awareness.</div></div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header">
+        <span class="week-label">Week 2</span>
+        <span class="week-theme">Theme: Education and Format Guide</span>
+      </div>
+      <div class="week-body">
+        <div class="post-row"><div class="post-day">Mon</div><div class="post-platform">LinkedIn</div><div class="post-content"><div class="post-title">Pillar 1: "Single vs. double elimination — which is right for your event?"</div><div class="post-desc">Education post comparing the two most popular formats. Corporate and league audience. End with quiz link.</div></div></div>
+        <div class="post-row"><div class="post-day">Tue</div><div class="post-platform">Twitter/X</div><div class="post-content"><div class="post-title">OBS bracket overlay tutorial thread</div><div class="post-desc">Step-by-step: how to add a live bracket as a browser source in OBS. Technical content for broadcast pros. High share potential.</div></div></div>
+        <div class="post-row"><div class="post-day">Wed</div><div class="post-platform">Instagram</div><div class="post-content"><div class="post-title">Carousel: "4 bracket formats explained in 4 slides"</div><div class="post-desc">Visual breakdown of single, double, round robin, and Swiss formats. Saves as reference content. Link to quiz in bio.</div></div></div>
+        <div class="post-row"><div class="post-day">Thu</div><div class="post-platform">YouTube</div><div class="post-content"><div class="post-title">Video: "How to run a school tournament for free (complete guide)"</div><div class="post-desc">Target: teachers, coaches, student leaders. Walk through free plan setup, printable bracket, single elimination format. Quiz link in description.</div></div></div>
+        <div class="post-row"><div class="post-day">Fri</div><div class="post-platform">LinkedIn</div><div class="post-content"><div class="post-title">Pillar 4: Corporate bracket challenge for team building</div><div class="post-desc">"March Madness is for offices. Here is how to run a company bracket that impresses leadership without a budget." Link to quiz.</div></div></div>
+        <div class="post-row"><div class="post-day">Sat</div><div class="post-platform">Twitter/X</div><div class="post-content"><div class="post-title">Myth debunk: "Bracket software is only for esports"</div><div class="post-desc">Short thread on the 5 organizer types Bracket Visuals serves. Screenshot of quiz profiles. Drives curiosity and quiz starts.</div></div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header">
+        <span class="week-label">Week 3</span>
+        <span class="week-theme">Theme: Social Proof and Use Cases</span>
+      </div>
+      <div class="week-body">
+        <div class="post-row"><div class="post-day">Mon</div><div class="post-platform">LinkedIn</div><div class="post-content"><div class="post-title">Case study: League commissioner setup time</div><div class="post-desc">"One league commissioner went from 4 hours per season setup to 25 minutes. Here is how the template system works."</div></div></div>
+        <div class="post-row"><div class="post-day">Tue</div><div class="post-platform">Twitter/X</div><div class="post-content"><div class="post-title">Before/after: amateur bracket vs. Bracket Visuals</div><div class="post-desc">Visual comparison post. "This is what your stream's bracket looks like right now. This is what it could look like." High-engagement format for esports audience.</div></div></div>
+        <div class="post-row"><div class="post-day">Wed</div><div class="post-platform">Instagram</div><div class="post-content"><div class="post-title">Reel: Discord tournament setup from start to share link</div><div class="post-desc">Community builder content. Show the full flow: create bracket, add participants, share link to Discord. 45-60 seconds. Link to quiz in bio.</div></div></div>
+        <div class="post-row"><div class="post-day">Thu</div><div class="post-platform">YouTube</div><div class="post-content"><div class="post-title">Video: "Set up a tournament bracket in 15 minutes (Bracket Visuals)"</div><div class="post-desc">Real-time walkthrough. Target: warm audience who has seen the tool but has not started yet. Speed and simplicity framing.</div></div></div>
+        <div class="post-row"><div class="post-day">Fri</div><div class="post-platform">LinkedIn</div><div class="post-content"><div class="post-title">Pillar 2: Why your bracket is a branding moment</div><div class="post-desc">"Your participants see your bracket before they see anything else. Here is what it should communicate about your organization."</div></div></div>
+        <div class="post-row"><div class="post-day">Sat</div><div class="post-platform">Twitter/X</div><div class="post-content"><div class="post-title">Weekly organizer quiz reminder</div><div class="post-desc">"Still haven't found your tournament organizer type? It takes 2 minutes." Clean quiz link tweet with profile names listed.</div></div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header">
+        <span class="week-label">Week 4</span>
+        <span class="week-theme">Theme: Feature Spotlight and Conversion Push</span>
+      </div>
+      <div class="week-body">
+        <div class="post-row"><div class="post-day">Mon</div><div class="post-platform">LinkedIn</div><div class="post-content"><div class="post-title">Feature spotlight: Live bracket embed</div><div class="post-desc">"This is the feature league commissioners ask about most. A live bracket that updates on your website as matches finish, with zero manual intervention."</div></div></div>
+        <div class="post-row"><div class="post-day">Tue</div><div class="post-platform">Twitter/X</div><div class="post-content"><div class="post-title">Feature spotlight: CSV import</div><div class="post-desc">"Still entering participant names one by one? Here is a 30-second import from a spreadsheet." Quick tutorial clip for power-user audience.</div></div></div>
+        <div class="post-row"><div class="post-day">Wed</div><div class="post-platform">Instagram</div><div class="post-content"><div class="post-title">Feature spotlight: Custom branding Reel</div><div class="post-desc">"Your logo. Your colors. Your sponsor banners. This is what a fully branded tournament bracket looks like." High-visual content for brand-aware audience.</div></div></div>
+        <div class="post-row"><div class="post-day">Thu</div><div class="post-platform">YouTube</div><div class="post-content"><div class="post-title">Video: "The 5 organizer profiles — find yours with the quiz"</div><div class="post-desc">Month 1 closer. Walk through what each profile gets from the quiz. End-screen CTA direct to quiz URL.</div></div></div>
+        <div class="post-row"><div class="post-day">Fri</div><div class="post-platform">LinkedIn</div><div class="post-content"><div class="post-title">Month 1 recap: what we learned</div><div class="post-desc">"We asked 500 tournament organizers what type they are. Here is what we found." Share aggregate quiz data (profile distribution, top feature priorities). High-engagement data post.</div></div></div>
+        <div class="post-row"><div class="post-day">Sat</div><div class="post-platform">Twitter/X</div><div class="post-content"><div class="post-title">Community celebration post</div><div class="post-desc">"Tournament organizers are the best. Take the quiz. Find your type. Let's keep building great events together." Low-friction engagement post to close the month.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

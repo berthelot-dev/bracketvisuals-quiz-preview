@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ways to Grow — Bracket Visuals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0E1A;color:#F1F5F9;font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 20% 30%,rgba(0,207,255,0.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(99,102,241,0.06) 0%,transparent 50%);background-attachment:fixed}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+a{color:#00CFFF;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:860px;margin:0 auto;padding:48px 24px}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:#64748B;font-size:14px;margin-bottom:40px;transition:color 0.2s}
+.back-link:hover{color:#00CFFF;text-decoration:none}
+.page-header{text-align:center;margin-bottom:64px}
+.eyebrow{display:inline-block;padding:4px 12px;background:rgba(0,207,255,0.1);color:#00CFFF;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;border-radius:6px;border:1px solid rgba(0,207,255,0.2);margin-bottom:16px}
+.page-header h1{font-size:2.75rem;font-weight:700;color:#F1F5F9;letter-spacing:-0.02em;margin-bottom:12px}
+.page-header p{font-size:1.125rem;color:#94A3B8;max-width:560px;margin:0 auto}
+.section{margin-bottom:56px}
+.section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#64748B;margin-bottom:20px}
+.included-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.included-card{padding:24px;background:rgba(0,207,255,0.04);border:1px solid rgba(0,207,255,0.15);border-radius:14px}
+.included-icon{width:40px;height:40px;border-radius:10px;background:rgba(0,207,255,0.1);border:1px solid rgba(0,207,255,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.included-icon svg{width:18px;height:18px;stroke:#00CFFF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.included-card h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:#F1F5F9;margin-bottom:8px}
+.included-card p{font-size:13px;color:#94A3B8;line-height:1.65}
+.included-tag{display:inline-block;margin-top:10px;padding:2px 8px;background:rgba(16,185,129,0.1);color:#10B981;font-size:11px;font-weight:700;border-radius:4px;border:1px solid rgba(16,185,129,0.2)}
+.addons-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.addon-card{padding:24px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;position:relative;overflow:hidden}
+.addon-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(0,207,255,0.4),transparent)}
+.addon-price{font-family:'Space Grotesk',sans-serif;font-size:1.125rem;font-weight:700;color:#00CFFF;margin-bottom:4px}
+.addon-card h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:#F1F5F9;margin-bottom:8px}
+.addon-card p{font-size:13px;color:#94A3B8;line-height:1.65}
+.addon-best-for{margin-top:12px;padding:8px 12px;background:rgba(0,207,255,0.05);border-radius:6px;font-size:12px;color:#64748B}
+.addon-best-for strong{color:#94A3B8;font-weight:500}
+.cta-section{text-align:center;padding:48px 32px;background:rgba(0,207,255,0.04);border:1px solid rgba(0,207,255,0.15);border-radius:20px;margin-top:40px}
+.cta-section h2{font-size:1.75rem;font-weight:700;color:#F1F5F9;margin-bottom:12px}
+.cta-section p{font-size:1rem;color:#94A3B8;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:linear-gradient(135deg,#00CFFF,#0099EE);color:#0A0E1A;font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;border-radius:10px;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 15px rgba(0,207,255,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,207,255,0.4);text-decoration:none}
+@media(max-width:720px){.included-grid{grid-template-columns:1fr}.addons-grid{grid-template-columns:1fr}.page-header h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">&#8592; Back to Preview Index</a>
+
+  <div class="page-header">
+    <div class="eyebrow">Bracket Visuals Quiz Funnel</div>
+    <h1>Ways to Grow</h1>
+    <p>Your quiz funnel is live. Here is everything that comes with it, and the tools that can accelerate your results.</p>
+  </div>
+
+  <!-- INCLUDED -->
+  <div class="section">
+    <div class="section-label">Included with Your Quiz Funnel</div>
+    <div class="included-grid">
+      <div class="included-card">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM4 12h8v8H4z"/><rect x="14" y="12" width="6" height="8"/></svg>
+        </div>
+        <h3>Lead Form Integration</h3>
+        <p>Email capture is built into your quiz flow. Every completed quiz generates a qualified lead stored in your Supabase database with profile type, temperature score, and quiz answers attached.</p>
+        <p>Leads are instantly routed to the correct email sequence based on their score. No manual tagging required.</p>
+        <span class="included-tag">Included</span>
+      </div>
+      <div class="included-card">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Custom Domain Hosting</h3>
+        <p>Your quiz funnel deploys to Vercel and connects to your custom domain. The quiz lives at your URL, not a third-party subdomain. No Bracket Visuals branding on the quiz pages.</p>
+        <p>Setup requires a Vercel account and a domain you control. Full deployment instructions included.</p>
+        <span class="included-tag">Included</span>
+      </div>
+      <div class="included-card">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3>Lead Intelligence Agent</h3>
+        <p>Your admin dashboard at <code>/admin</code> shows funnel analytics, profile distribution, temperature breakdown, answer analysis, and UTM source tracking.</p>
+        <p>Tracks 8 event types from page view to CTA click. Chart.js visualizations. Password-protected access.</p>
+        <span class="included-tag">Included</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD-ONS -->
+  <div class="section">
+    <div class="section-label">Growth Add-Ons</div>
+    <div class="addons-grid">
+      <div class="addon-card">
+        <div class="addon-price">$497/mo</div>
+        <h3>Instagram DM Automation</h3>
+        <p>When a prospect comments on or engages with your Instagram posts about the quiz, an automated DM flow delivers their quiz link and follows up with profile-specific content.</p>
+        <p>Turns organic social engagement into quiz funnel entries without any manual outreach. Works alongside your organic content calendar.</p>
+        <div class="addon-best-for"><strong>Best for:</strong> Organizers with an active Instagram presence running community or esports content. Amplifies the social content calendar by turning engagement into leads.</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-price">$2,000/mo</div>
+        <h3>Voice Follow-Up Agent</h3>
+        <p>An AI voice agent calls hot-temperature leads within 2 hours of quiz completion. The call is personalized to their organizer profile and opens with a reference to their quiz answers.</p>
+        <p>For high-intent leads (score 80-100), a timely voice touchpoint dramatically increases conversion rates compared to email sequences alone.</p>
+        <div class="addon-best-for"><strong>Best for:</strong> Broadcast Pro and League Commissioner segments with high-urgency event timelines. Highest ROI add-on for lead pools with strong hot-temperature percentages.</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-price">$297/mo</div>
+        <h3>Text Message Follow-Up</h3>
+        <p>SMS follow-up sequence running parallel to the email sequences. Short, conversational messages reference the quiz results and drive clicks back to the quiz results page or to a specific feature page.</p>
+        <p>Text open rates average 98% vs. 20-25% for email. Warm and hot segments respond to SMS prompts significantly faster than email.</p>
+        <div class="addon-best-for"><strong>Best for:</strong> Warm and hot segments, especially Corporate Event Coordinators and Community Builders who are more likely to act on mobile. Pairs with the existing email sequences, not a replacement.</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-price">$2,000 each</div>
+        <h3>Additional Quiz Funnels</h3>
+        <p>Each new quiz funnel is built fresh for a specific sub-audience or campaign: a March Madness office bracket funnel, an esports-specific version, a school tournament quiz, or a lead magnet for a specific event vertical.</p>
+        <p>Each funnel includes all deliverables from the primary build: landing page, quiz, 26 emails, analytics, and strategy pack. Separate Supabase instance and deployment.</p>
+        <div class="addon-best-for"><strong>Best for:</strong> Bracket Visuals segments with enough distinct audience size to justify a dedicated funnel. Corporate and education segments are the most logical first expansion targets based on search volume data.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Ready to Accelerate Your Results?</h2>
+    <p>Your quiz funnel is your lead generation engine. Add-ons multiply what it can do. Start with what is included and add as your lead volume grows.</p>
+    <a href="https://www.bracketvisuals.com/en" class="btn-primary">Visit Bracket Visuals</a>
+  </div>
+
+</div>
+</body>
+</html>

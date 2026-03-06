@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Blocks Personalization — Bracket Visuals Quiz Funnel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #0A0E1A;
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(0, 207, 255, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 90%, rgba(0, 207, 255, 0.04) 0%, transparent 50%);
+      background-attachment: fixed;
+      color: #E2E8F0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    }
+
+    a { color: #00CFFF; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: 'Courier New', Courier, monospace;
+      background: rgba(0, 207, 255, 0.1);
+      color: #00CFFF;
+      padding: 0.15em 0.45em;
+      border-radius: 4px;
+      font-size: 0.875em;
+    }
+
+    /* ── LAYOUT ── */
+    .page-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-wrapper {
+        padding: 2rem 1rem 4rem;
+      }
+    }
+
+    /* ── NAV BACK ── */
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      color: #94A3B8;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 2.5rem;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: #00CFFF; text-decoration: none; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      margin-bottom: 3rem;
+    }
+
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.3em 0.85em;
+      background: rgba(0, 207, 255, 0.1);
+      color: #00CFFF;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 207, 255, 0.2);
+      margin-bottom: 1.25rem;
+    }
+
+    .page-title {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: #F1F5F9;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-title { font-size: 1.75rem; }
+    }
+
+    .page-subtitle {
+      font-size: 1.0625rem;
+      color: #94A3B8;
+      line-height: 1.65;
+      max-width: 680px;
+    }
+
+    /* ── SECTION CARDS (details/summary) ── */
+    .section-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .section-card:hover {
+      border-color: rgba(255, 255, 255, 0.13);
+    }
+
+    .section-card[open] {
+      border-color: rgba(0, 207, 255, 0.2);
+    }
+
+    .section-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .section-card summary::-webkit-details-marker { display: none; }
+
+    .section-card summary:hover .summary-title { color: #00CFFF; }
+
+    .summary-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(0, 207, 255, 0.08);
+      border: 1px solid rgba(0, 207, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .summary-text { flex: 1; min-width: 0; }
+
+    .summary-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #F1F5F9;
+      transition: color 0.2s;
+      display: block;
+    }
+
+    .summary-desc {
+      font-size: 0.875rem;
+      color: #64748B;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .summary-chevron {
+      width: 20px;
+      height: 20px;
+      color: #64748B;
+      transition: transform 0.25s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .section-card[open] .summary-chevron {
+      transform: rotate(180deg);
+      color: #00CFFF;
+    }
+
+    .section-body {
+      padding: 0 2rem 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 640px) {
+      .section-card summary { padding: 1.25rem 1.25rem; gap: 1rem; }
+      .section-body { padding: 0 1.25rem 1.5rem; }
+      .summary-title { font-size: 1rem; }
+    }
+
+    /* ── PROSE ── */
+    .prose {
+      padding-top: 1.5rem;
+      color: #94A3B8;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+
+    .prose p { margin-bottom: 1rem; }
+    .prose p:last-child { margin-bottom: 0; }
+
+    .prose strong { color: #E2E8F0; font-weight: 600; }
+
+    .prose ul {
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .prose li { margin-bottom: 0.4rem; }
+
+    /* ── TABLES ── */
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    thead tr {
+      background: rgba(0, 207, 255, 0.06);
+      border-bottom: 1px solid rgba(0, 207, 255, 0.15);
+    }
+
+    th {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      color: #00CFFF;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      white-space: nowrap;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      color: #94A3B8;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    td.col-id {
+      font-family: 'Courier New', monospace;
+      color: #00CFFF;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+
+    td.col-name {
+      color: #E2E8F0;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    td.col-content {
+      color: #94A3B8;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      min-width: 260px;
+      max-width: 440px;
+    }
+
+    /* ── TAGS / BADGES ── */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2em 0.6em;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-yes {
+      background: rgba(16, 185, 129, 0.12);
+      color: #10B981;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .tag-no {
+      background: rgba(255, 255, 255, 0.04);
+      color: #475569;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .tag-profile {
+      background: rgba(0, 207, 255, 0.1);
+      color: #00CFFF;
+      border: 1px solid rgba(0, 207, 255, 0.2);
+    }
+
+    .tag-hot {
+      background: rgba(34, 197, 94, 0.1);
+      color: #22C55E;
+      border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    .tag-warm {
+      background: rgba(245, 158, 11, 0.1);
+      color: #F59E0B;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .tag-cold {
+      background: rgba(96, 165, 250, 0.1);
+      color: #60A5FA;
+      border: 1px solid rgba(96, 165, 250, 0.2);
+    }
+
+    .tag-seq {
+      background: rgba(99, 102, 241, 0.1);
+      color: #818CF8;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    /* ── HIGHLIGHT BOXES ── */
+    .callout {
+      background: rgba(0, 207, 255, 0.05);
+      border: 1px solid rgba(0, 207, 255, 0.18);
+      border-left: 3px solid #00CFFF;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+      color: #94A3B8;
+      line-height: 1.65;
+    }
+
+    .callout strong { color: #00CFFF; }
+
+    .callout-warning {
+      background: rgba(245, 158, 11, 0.05);
+      border-color: rgba(245, 158, 11, 0.18);
+      border-left-color: #F59E0B;
+    }
+
+    .callout-warning strong { color: #F59E0B; }
+
+    /* ── FLOW STEPS ── */
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 1.5rem;
+      position: relative;
+    }
+
+    .flow-step {
+      display: flex;
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .flow-step-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .flow-step-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0, 207, 255, 0.1);
+      border: 2px solid rgba(0, 207, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      color: #00CFFF;
+      flex-shrink: 0;
+    }
+
+    .flow-step-line {
+      width: 2px;
+      flex: 1;
+      background: rgba(0, 207, 255, 0.12);
+      min-height: 24px;
+    }
+
+    .flow-step:last-child .flow-step-line { display: none; }
+
+    .flow-step-content {
+      padding: 0.15rem 0 1.75rem;
+      flex: 1;
+    }
+
+    .flow-step-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      color: #F1F5F9;
+      font-size: 0.9375rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .flow-step-desc {
+      color: #64748B;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    /* ── MATH STATS GRID ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #00CFFF;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    /* ── EQUATION BLOCK ── */
+    .equation {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.9rem;
+      color: #E2E8F0;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+
+    .equation .eq-line { display: block; margin-bottom: 0.1rem; }
+    .equation .eq-result {
+      border-top: 1px solid rgba(0, 207, 255, 0.2);
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      color: #00CFFF;
+      font-weight: 700;
+    }
+
+    /* ── PROFILE EXAMPLE BLOCKS ── */
+    .profile-example {
+      background: rgba(0, 207, 255, 0.04);
+      border: 1px solid rgba(0, 207, 255, 0.12);
+      border-left: 3px solid #00CFFF;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+
+    .profile-example-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #00CFFF;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-example-text {
+      font-size: 0.875rem;
+      color: #94A3B8;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* ── SECTION SUBHEADINGS ── */
+    .section-h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #F1F5F9;
+      margin: 2rem 0 0.75rem;
+    }
+
+    .section-h3:first-child { margin-top: 1.5rem; }
+
+    /* ── VARIABLE PILL ── */
+    .var-pill {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.12);
+      color: #818CF8;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 4px;
+      padding: 0.15em 0.55em;
+      font-family: 'Courier New', monospace;
+      font-size: 0.825em;
+      white-space: nowrap;
+    }
+
+    /* ── SEQUENCE MATRIX ── */
+    .matrix-section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 2rem 0 0.5rem;
+    }
+
+    .matrix-section-title:first-child { margin-top: 1.5rem; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- Back nav -->
+    <a href="index.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg>
+      Back to Overview
+    </a>
+
+    <!-- Page header -->
+    <header class="page-header">
+      <div class="page-eyebrow">Email Personalization System</div>
+      <h1 class="page-title">Content Blocks Explainer</h1>
+      <p class="page-subtitle">How 26 email templates produce thousands of unique email experiences — and exactly what the system is doing behind the scenes for every Bracket Visuals quiz taker.</p>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 1 — What Are Content Blocks?
+    ═══════════════════════════════════════════════ -->
+    <details class="section-card" open>
+      <summary>
+        <div class="summary-icon">01</div>
+        <div class="summary-text">
+          <span class="summary-title">What Are Content Blocks?</span>
+          <span class="summary-desc">Overview of the two personalization layers and why they exist</span>
+        </div>
+        <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="prose">
+          <p>Every quiz taker who completes the Bracket Visuals quiz receives a series of 26 emails across five sequences. On the surface, those emails look like they were written specifically for each person. In practice, they are built from a modular system of reusable content blocks that are assembled automatically at send time based on how that person answered the quiz.</p>
+          <p>There are two types of content blocks:</p>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Block Type</th>
+                <th>Template Variable</th>
+                <th>What It Contains</th>
+                <th>Based On</th>
+                <th>How Many Variants</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name">Profile Block</td>
+                <td><span class="var-pill">{{profile_block}}</span></td>
+                <td class="col-content">A paragraph written specifically for each organizer type — reframes the email's core idea through the lens of their tournament context (esports stream, league, corporate, community, school)</td>
+                <td>Quiz result profile (determined by tag scoring across all 7 questions)</td>
+                <td>5 variants per email (one per profile)</td>
+              </tr>
+              <tr>
+                <td class="col-name">Answer Callback 1</td>
+                <td><span class="var-pill">{{answer_callback_1}}</span></td>
+                <td class="col-content">A short sentence or two that mirrors the exact tournament context the person described when answering Q1 — creating an "I was listening" effect at the start of key emails</td>
+                <td>Q1 answer — What best describes your tournament setup? (diagnostic: <code>current_situation</code>)</td>
+                <td>4 variants per email (one per Q1 answer)</td>
+              </tr>
+              <tr>
+                <td class="col-name">Answer Callback 2</td>
+                <td><span class="var-pill">{{answer_callback_2}}</span></td>
+                <td class="col-content">A paragraph that calls out and expands on the specific feature priority the person flagged in Q3 — streaming overlay, custom branding, live score updates, or whichever feature they prioritized most</td>
+                <td>Q3 top selection — Which features matter most? (diagnostic: <code>desired_outcome</code>)</td>
+                <td>9 variants per email (one per feature tag)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout" style="margin-top: 1.5rem;">
+          <strong>Why modular?</strong> Writing 26 fully unique emails per profile would require 130 separate email files — and any edit to the email structure would require 130 simultaneous updates. The content block system means the email body is written once, the personalised sections are maintained as standalone blocks in a database table, and every combination is assembled automatically. One structural change propagates everywhere. One block update affects only that block.
+        </div>
+
+        <div class="prose" style="margin-top: 0.5rem;">
+          <p>The blocks are stored in the <code>{PREFIX}content_blocks</code> Supabase table, seeded from <code>content-blocks.csv</code> during the <code>npm run setup-db</code> step. At email send time, the edge function resolves each variable by looking up the correct block for that lead's profile and quiz answers, then substitutes it into the template before delivery.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 2 — Profile Blocks in Action
+    ═══════════════════════════════════════════════ -->
+    <details class="section-card">
+      <summary>
+        <div class="summary-icon">02</div>
+        <div class="summary-text">
+          <span class="summary-title">Profile Blocks in Action</span>
+          <span class="summary-desc">How the same email reads differently across all 5 organizer profiles</span>
+        </div>
+        <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="prose">
+          <p>The <span class="var-pill">{{profile_block}}</span> variable appears in 10 of the 26 emails. In each case, the surrounding email copy stays identical — only this block changes based on which of the 5 profiles the quiz taker received. The block reframes the email's message through the specific lens of that organizer's situation.</p>
+        </div>
+
+        <!-- WELCOME-01 example -->
+        <h3 class="section-h3">Example: WELCOME-01 — "Your tournament organizer profile is here"</h3>
+        <p style="font-size:0.875rem; color:#64748B; margin-bottom:0.75rem;">This is the first email every quiz taker receives. The profile block appears right after the sentence <em>"Here is your profile in one sentence:"</em> — making it the first thing they read after seeing their profile name.</p>
+
+        <div class="profile-example">
+          <div class="profile-example-label">The Broadcast Pro</div>
+          <div class="profile-example-text">"You are the organizer whose bracket is part of the show. Your audience expects real-time updates, clean visuals, and broadcast-quality presentation from the first match to the final. Your profile calls for a streaming-overlay-ready bracket with full custom branding and zero manual intervention during the event."</div>
+        </div>
+
+        <div class="profile-example" style="border-left-color: #6366F1; border-color: rgba(99,102,241,0.15); background: rgba(99,102,241,0.04);">
+          <div class="profile-example-label" style="color:#818CF8;">The League Commissioner</div>
+          <div class="profile-example-text">"You run a recurring operation. The same players, the same format, the same community, season after season. Your profile calls for a reusable system: saved templates, consistent branding, and a live bracket your community can follow without messaging you for updates."</div>
+        </div>
+
+        <div class="profile-example" style="border-left-color: #F59E0B; border-color: rgba(245,158,11,0.15); background: rgba(245,158,11,0.04);">
+          <div class="profile-example-label" style="color:#F59E0B;">The Corporate Event Coordinator</div>
+          <div class="profile-example-text">"You organize competitions that reflect on you professionally. Your profile calls for a tool that is fast to set up, easy to share, and looks polished without requiring technical expertise. Setup in under 15 minutes is not just a goal for your profile type. It is the standard."</div>
+        </div>
+
+        <div class="profile-example" style="border-left-color: #10B981; border-color: rgba(16,185,129,0.15); background: rgba(16,185,129,0.04);">
+          <div class="profile-example-label" style="color:#10B981;">The Community Builder</div>
+          <div class="profile-example-text">"You build events that bring people together for the love of the game. Your profile calls for a tool that is free or low-cost to start, easy to share with your Discord or community channel, and professional enough to make participants feel like they are competing in something real."</div>
+        </div>
+
+        <div class="profile-example" style="border-left-color: #60A5FA; border-color: rgba(96,165,250,0.15); background: rgba(96,165,250,0.04);">
+          <div class="profile-example-label" style="color:#60A5FA;">The Education Organizer</div>
+          <div class="profile-example-text">"You run competitions for students or young players on zero or near-zero budget. Your profile calls for a tool that is completely free to start, printable for gymnasium or classroom projection, and simple enough to set up and run solo without IT support."</div>
+        </div>
+
+        <!-- How blocks evolve across sequences -->
+        <h3 class="section-h3">How Profile Blocks Evolve Across Sequences</h3>
+        <p style="font-size:0.875rem; color:#64748B; margin-bottom:1rem;">The same profile receives different blocks in different emails. The framing shifts from introduction (Welcome) to cost awareness (Cold Nurture) to urgency (Hot Path) — always through the same profile lens.</p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Sequence</th>
+                <th>Block Purpose</th>
+                <th>Broadcast Pro Example (summarised)</th>
+                <th>Education Organizer Example (summarised)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">WELCOME-01</td>
+                <td><span class="tag tag-seq">Welcome</span></td>
+                <td>Profile identity — introduces who you are as an organizer</td>
+                <td class="col-content">Broadcast-quality presentation, streaming overlay, zero manual intervention</td>
+                <td class="col-content">Free start, printable, no IT support, school-level simplicity</td>
+              </tr>
+              <tr>
+                <td class="col-id">WELCOME-02</td>
+                <td><span class="tag tag-seq">Welcome</span></td>
+                <td>First actionable step — the single highest-impact thing to do now</td>
+                <td class="col-content">Set up the Live Bracket Embed as OBS browser source — eliminates manual window switching</td>
+                <td class="col-content">Create a free account, build one SE bracket, test the projector view — 15 minutes</td>
+              </tr>
+              <tr>
+                <td class="col-id">COLD-04</td>
+                <td><span class="tag tag-cold">Cold Nurture</span></td>
+                <td>Hidden cost — reveals the profile-specific time cost of manual setups</td>
+                <td class="col-content">Manual bracket during a live stream = cognitive load and visible mistakes in front of your audience</td>
+                <td class="col-content">Admin hours compete with lesson planning and student support — the tool should remove overhead, not add it</td>
+              </tr>
+              <tr>
+                <td class="col-id">COLD-05</td>
+                <td><span class="tag tag-cold">Cold Nurture</span></td>
+                <td>Social proof — the moment organizers describe after switching</td>
+                <td class="col-content">"First event where they didn't touch the bracket during the live stream" — the moment that reveals prior cognitive load</td>
+                <td class="col-content">Students pay attention when the bracket is projected professionally — the competition feels like an actual event</td>
+              </tr>
+              <tr>
+                <td class="col-id">WARM-02</td>
+                <td><span class="tag tag-warm">Warm Activation</span></td>
+                <td>ROI calculation — time savings framed for their specific event cadence</td>
+                <td class="col-content">Manual stream interruptions per event eliminated entirely — full attention on casting</td>
+                <td class="col-content">A 25-minute setup vs. 4-hour setup is the difference between a competition that fits your schedule and one that doesn't</td>
+              </tr>
+              <tr>
+                <td class="col-id">HOT-02</td>
+                <td><span class="tag tag-hot">Hot Path</span></td>
+                <td">Full system — what a complete, configured setup looks like for their profile</td>
+                <td class="col-content">OBS browser source + co-admin phone score entry + live embed = broadcast that runs itself</td>
+                <td class="col-content">Free plan + single elimination + printable + shareable parent link — configured once, reused every competition</td>
+              </tr>
+              <tr>
+                <td class="col-id">REENGAGE-02</td>
+                <td><span class="tag tag-seq" style="background:rgba(239,68,68,0.1);color:#EF4444;border-color:rgba(239,68,68,0.2);">Re-Engagement</span></td>
+                <td>Mental energy reframe — the cognitive cost of staying on the wrong tool</td>
+                <td class="col-content">Dividing attention between production and administration at the exact moment full focus matters most</td>
+                <td class="col-content">Admin overhead competes against lesson prep, grading, everything else — the switch cost is paid once</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout" style="margin-top:1.25rem;">
+          <strong>Note on COLD-06:</strong> This is the only email where both <span class="var-pill">{{profile_block}}</span> AND <span class="var-pill">{{answer_callback_2}}</span> appear in the same message. The answer callback appears first (feature-specific), then the profile block closes the email with a profile-tailored vision of success. This combination makes COLD-06 the most personalised single email in the Cold Nurture sequence.
+        </div>
+      </div>
+    </details>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 3 — Answer Callbacks in Action
+    ═══════════════════════════════════════════════ -->
+    <details class="section-card">
+      <summary>
+        <div class="summary-icon">03</div>
+        <div class="summary-text">
+          <span class="summary-title">Answer Callbacks in Action</span>
+          <span class="summary-desc">How Q1 and Q3 answers inject targeted advice into specific emails</span>
+        </div>
+        <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="prose">
+          <p>Answer callbacks are drawn from two specific quiz questions that were designated as <strong>diagnostic questions</strong> — meaning they capture context that is meaningful enough to surface back in emails. The Architecture Agent selected Q1 and Q3 for this role.</p>
+        </div>
+
+        <!-- Q1 table -->
+        <h3 class="section-h3">Diagnostic Question 1 — Q1: "What best describes your tournament setup?" <span class="var-pill" style="margin-left:0.4rem;">{{answer_callback_1}}</span></h3>
+        <p style="font-size:0.875rem; color:#64748B; margin-bottom:0.75rem;"><strong style="color:#94A3B8;">Purpose:</strong> Mirrors back the exact event context the person described. Used in WELCOME-02, COLD-01, WARM-01, HOT-01 — emails where re-establishing context strengthens the opening hook.</p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Answer ID</th>
+                <th>Answer Text</th>
+                <th>Callback Content (summarised)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">1a</td>
+                <td class="col-name">Live-streamed esports event</td>
+                <td class="col-content">"You mentioned you run live-streamed esports events. When the bracket is visible to an audience in real time, manual errors are public. Slow updates are visible. A missed score entry is not just an admin mistake. It is part of the broadcast."</td>
+              </tr>
+              <tr>
+                <td class="col-id">1b</td>
+                <td class="col-name">Ongoing league or association</td>
+                <td class="col-content">"You mentioned you manage an ongoing league or association. Your bracket tool is not a one-time decision. It is infrastructure you live with every season. A tool that requires you to rebuild from scratch each time is compounding administrative debt."</td>
+              </tr>
+              <tr>
+                <td class="col-id">1c</td>
+                <td class="col-name">Corporate or workplace event</td>
+                <td class="col-content">"You mentioned you organize corporate or workplace events. The bracket is not just an admin tool in that setting. It is part of how you are perceived as an organizer, and it sets expectations for every company event you run after this one."</td>
+              </tr>
+              <tr>
+                <td class="col-id">1d</td>
+                <td class="col-name">Community or school competition</td>
+                <td class="col-content">"You mentioned you run community or school competitions. Community members notice production quality because the competition is personal to them. Every improvement to your bracket setup has a direct impact on how much your community values your events."</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warning" style="margin-top:1.25rem;">
+          <strong>Note on sequence variants:</strong> The same answer callback <em>content</em> is reused across WELCOME-02, COLD-01, WARM-01, and HOT-01 — but the framing sentence that precedes it changes per sequence. In WARM-01 the opener is more pointed ("That context is where we see the most common upgrade triggers"), while HOT-01 is more direct ("That means the friction you are experiencing is not beginner friction"). The callback text is identical; the surrounding email adapts the register.
+        </div>
+
+        <!-- Q3 table -->
+        <h3 class="section-h3">Diagnostic Question 2 — Q3: "Which features matter most when running your tournaments?" <span class="var-pill" style="margin-left:0.4rem;">{{answer_callback_2}}</span></h3>
+        <p style="font-size:0.875rem; color:#64748B; margin-bottom:0.75rem;"><strong style="color:#94A3B8;">Purpose:</strong> Calls out and expands on the specific feature priority the person flagged. Used in COLD-06, WARM-05, HOT-04. The callback explains why that specific feature matters more than any other single change they could make.</p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature Tag</th>
+                <th>Feature Label</th>
+                <th>What the Callback Emphasises</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">streaming-overlay</td>
+                <td class="col-name">Streaming Overlay (OBS)</td>
+                <td class="col-content">OBS browser source vs. static screenshot — production value that is not achievable any other way. Viewers follow results without leaving the stream.</td>
+              </tr>
+              <tr>
+                <td class="col-id">live-score-updates</td>
+                <td class="col-name">Live Score Updates</td>
+                <td class="col-content">Eliminates the most common source of day-of errors, delays, and participant confusion. The bracket is always current. Participants trust the system.</td>
+              </tr>
+              <tr>
+                <td class="col-id">custom-branding</td>
+                <td class="col-name">Custom Branding & Logo</td>
+                <td class="col-content">Every event looks like it came from the same professional operation. Consistency builds credibility and community trust faster than any other single change.</td>
+              </tr>
+              <tr>
+                <td class="col-id">website-embed</td>
+                <td class="col-name">Website Embed</td>
+                <td class="col-content">Gives the community a permanent destination for tournament results. Participants check on their own without asking for updates. Self-serve changes the participant experience entirely.</td>
+              </tr>
+              <tr>
+                <td class="col-id">sponsor-banner</td>
+                <td class="col-name">Sponsor Banner Display</td>
+                <td class="col-content">Creates something concrete to offer sponsors — visible ROI that keeps partners coming back. Tournament sponsorship is worth pursuing only when placement is visible to every viewer.</td>
+              </tr>
+              <tr>
+                <td class="col-id">participant-import</td>
+                <td class="col-name">Participant Import (CSV)</td>
+                <td class="col-content">Entering 32, 64, or 128 participants manually is the bottleneck that turns prep into a full-day task. CSV import makes the same operation take minutes regardless of participant count.</td>
+              </tr>
+              <tr>
+                <td class="col-id">multiple-formats</td>
+                <td class="col-name">Multiple Bracket Formats</td>
+                <td class="col-content">Round robin, double elimination, Swiss, single elimination — all four available means designing the right competition for the audience rather than the competition that fits the toolbox.</td>
+              </tr>
+              <tr>
+                <td class="col-id">shareable-link</td>
+                <td class="col-name">Shareable Bracket Link</td>
+                <td class="col-content">One link shared once at the start of the event. Participants bookmark it, check it on their phones between matches. The questions stop. Attention stays on running the competition.</td>
+              </tr>
+              <tr>
+                <td class="col-id">mobile-view</td>
+                <td class="col-name">Mobile-Friendly View</td>
+                <td class="col-content">Bracket reads cleanly on any screen size. Participants following from home or between matches stay more engaged throughout the event. Accessibility equals engagement.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 4 — Which Emails Use What
+    ═══════════════════════════════════════════════ -->
+    <details class="section-card">
+      <summary>
+        <div class="summary-icon">04</div>
+        <div class="summary-text">
+          <span class="summary-title">Which Emails Use What</span>
+          <span class="summary-desc">Full matrix of every email ID and which personalization variables it contains</span>
+        </div>
+        <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="section-body">
+
+        <p class="matrix-section-title">Welcome Sequence (3 emails)</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Email ID</th>
+                <th>Subject</th>
+                <th>Send Day</th>
+                <th><span class="var-pill">{{profile_block}}</span></th>
+                <th><span class="var-pill">{{answer_callback_1}}</span></th>
+                <th><span class="var-pill">{{answer_callback_2}}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">WELCOME-01</td>
+                <td class="col-name">Your tournament organizer profile is here</td>
+                <td>Day 0</td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">WELCOME-02</td>
+                <td class="col-name">The #1 thing holding your tournaments back</td>
+                <td>Day 2</td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">WELCOME-03</td>
+                <td class="col-name">How tournament organizers like you are running faster events</td>
+                <td>Day 5</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="matrix-section-title" style="margin-top:1.75rem;">Cold Nurture Sequence — Score 0–49 (7 emails)</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Email ID</th>
+                <th>Subject</th>
+                <th>Send Day</th>
+                <th><span class="var-pill">{{profile_block}}</span></th>
+                <th><span class="var-pill">{{answer_callback_1}}</span></th>
+                <th><span class="var-pill">{{answer_callback_2}}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">COLD-01</td>
+                <td class="col-name">A quick thought about your tournament setup</td>
+                <td>Day 1</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">COLD-02</td>
+                <td class="col-name">The three bracket formats every organizer should know</td>
+                <td>Day 3</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">COLD-03</td>
+                <td class="col-name">The 3 myths that keep new tournament organizers stuck</td>
+                <td>Day 5</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">COLD-04</td>
+                <td class="col-name">The hidden cost of running tournaments manually</td>
+                <td>Day 8</td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">COLD-05</td>
+                <td class="col-name">How one organizer turned a chaotic first event into a consistent operation</td>
+                <td>Day 12</td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">COLD-06</td>
+                <td class="col-name">What changes when you solve the bracket problem</td>
+                <td>Day 17</td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">COLD-07</td>
+                <td class="col-name">Still thinking about your bracket setup?</td>
+                <td>Day 23</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="matrix-section-title" style="margin-top:1.75rem;">Warm Activation Sequence — Score 50–79 (6 emails)</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Email ID</th>
+                <th>Subject</th>
+                <th>Send Day</th>
+                <th><span class="var-pill">{{profile_block}}</span></th>
+                <th><span class="var-pill">{{answer_callback_1}}</span></th>
+                <th><span class="var-pill">{{answer_callback_2}}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">WARM-01</td>
+                <td class="col-name">Based on your quiz answers here's what we noticed</td>
+                <td>Day 1</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">WARM-02</td>
+                <td class="col-name">How a repeat organizer cut their setup time by 80%</td>
+                <td>Day 3</td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">WARM-03</td>
+                <td class="col-name">I'm happy enough with what I use — let's talk about that</td>
+                <td>Day 5</td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">WARM-04</td>
+                <td class="col-name">What other tournament organizers are saying</td>
+                <td>Day 8</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">WARM-05</td>
+                <td class="col-name">The features that matter most for your setup</td>
+                <td>Day 11</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">WARM-06</td>
+                <td class="col-name">Before and after: what changes when you upgrade</td>
+                <td>Day 15</td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="matrix-section-title" style="margin-top:1.75rem;">Hot Path Sequence — Score 80–100 (4 emails)</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Email ID</th>
+                <th>Subject</th>
+                <th>Send Day</th>
+                <th><span class="var-pill">{{profile_block}}</span></th>
+                <th><span class="var-pill">{{answer_callback_1}}</span></th>
+                <th><span class="var-pill">{{answer_callback_2}}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">HOT-01</td>
+                <td class="col-name">You are ready. Here's what to do first.</td>
+                <td>Day 1</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">HOT-02</td>
+                <td class="col-name">What a serious organizer's setup looks like on Bracket Visuals</td>
+                <td>Day 3</td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">HOT-03</td>
+                <td class="col-name">One thing worth knowing before your next event</td>
+                <td>Day 6</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">HOT-04</td>
+                <td class="col-name">Last note from us — your organizer profile insight</td>
+                <td>Day 9</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-yes">Yes</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="matrix-section-title" style="margin-top:1.75rem;">Re-Engagement Sequence — All segments (3 emails, triggered +3 days after last engagement)</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Email ID</th>
+                <th>Subject</th>
+                <th>Send Trigger</th>
+                <th><span class="var-pill">{{profile_block}}</span></th>
+                <th><span class="var-pill">{{answer_callback_1}}</span></th>
+                <th><span class="var-pill">{{answer_callback_2}}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">REENGAGE-01</td>
+                <td class="col-name">Still thinking about your tournament setup?</td>
+                <td>+3 days inactive</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">REENGAGE-02</td>
+                <td class="col-name">A new angle on your tournament setup</td>
+                <td>+10 days inactive</td>
+                <td><span class="tag tag-yes">Yes</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td class="col-id">REENGAGE-03</td>
+                <td class="col-name">Last one from us — what we want you to know</td>
+                <td>+17 days inactive</td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+                <td><span class="tag tag-no">No</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </details>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 5 — How It Works
+    ═══════════════════════════════════════════════ -->
+    <details class="section-card">
+      <summary>
+        <div class="summary-icon">05</div>
+        <div class="summary-text">
+          <span class="summary-title">How It Works</span>
+          <span class="summary-desc">Step-by-step data flow from CSV file to personalised email in the inbox</span>
+        </div>
+        <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="section-body">
+        <div class="prose">
+          <p>The content block system involves five components working together. Here is the complete data flow from setup to delivery:</p>
+        </div>
+
+        <div class="flow-steps">
+
+          <div class="flow-step">
+            <div class="flow-step-connector">
+              <div class="flow-step-dot">1</div>
+              <div class="flow-step-line"></div>
+            </div>
+            <div class="flow-step-content">
+              <div class="flow-step-title">CSV File — content-blocks.csv</div>
+              <div class="flow-step-desc">The <code>client/content-blocks.csv</code> file contains every content block written for this funnel: 50 profile blocks (5 profiles × 10 emails) and 39 answer callback blocks (4 Q1 answers × 4 emails + 9 Q3 feature tags × 3 emails). Each row has an Email ID, Block Type, Block Key, Block Value (the database lookup key), and the Content itself.</div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-step-connector">
+              <div class="flow-step-dot">2</div>
+              <div class="flow-step-line"></div>
+            </div>
+            <div class="flow-step-content">
+              <div class="flow-step-title">Database Seeding — npm run setup-db</div>
+              <div class="flow-step-desc">When <code>npm run setup-db</code> runs, it creates the <code>{PREFIX}content_blocks</code> table in Supabase and inserts every row from content-blocks.csv. Each block is stored with its block_value as the lookup key (e.g. <code>profile_block_WELCOME-01_broadcast-pro</code>, <code>answer_callback_1_1a</code>, <code>answer_callback_2_streaming-overlay</code>). This is a one-time operation — blocks are seeded once and stay in the database permanently.</div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-step-connector">
+              <div class="flow-step-dot">3</div>
+              <div class="flow-step-line"></div>
+            </div>
+            <div class="flow-step-content">
+              <div class="flow-step-title">Quiz Submission — Vercel Edge Function stores lead data</div>
+              <div class="flow-step-desc">When a quiz taker submits their email, the <code>/api/quiz-submit.js</code> edge function stores their record in Supabase with: their profile ID (e.g. <code>broadcast-pro</code>), their temperature (hot / warm / cold), their Q1 answer ID (e.g. <code>1a</code>), and their top Q3 feature tag (e.g. <code>streaming-overlay</code>). This is the personalisation data that the email system will use to resolve blocks later.</div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-step-connector">
+              <div class="flow-step-dot">4</div>
+              <div class="flow-step-line"></div>
+            </div>
+            <div class="flow-step-content">
+              <div class="flow-step-title">Email Scheduling — temperature routes to the correct sequence</div>
+              <div class="flow-step-desc">The quiz submission logic schedules the correct sequence based on temperature: Hot leads receive HOT-01 → HOT-04 (plus Welcome). Warm leads receive WARM-01 → WARM-06 (plus Welcome). Cold leads receive COLD-01 → COLD-07 (plus Welcome). All segments receive the Welcome sequence. All segments are eligible for Re-Engagement if they stop engaging. Each email is timestamped for future delivery based on its sequence send day.</div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-step-connector">
+              <div class="flow-step-dot">5</div>
+              <div class="flow-step-line"></div>
+            </div>
+            <div class="flow-step-content">
+              <div class="flow-step-title">Content Block Resolution — hourly cron assembles personalised email</div>
+              <div class="flow-step-desc">The <code>/api/email-sender.js</code> edge function runs every hour. It checks for emails scheduled to send in the current hour. For each lead, it retrieves the email template and resolves personalisation variables by looking up content blocks in the database. For <span class="var-pill">{{profile_block}}</span> it fetches the block where email_id matches AND block_key matches the lead's profile. For <span class="var-pill">{{answer_callback_1}}</span> it fetches the block where email_id matches AND block_key matches the lead's Q1 answer. For <span class="var-pill">{{answer_callback_2}}</span> it fetches the block where email_id matches AND block_key matches the lead's top Q3 feature tag.</div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-step-connector">
+              <div class="flow-step-dot">6</div>
+              <div class="flow-step-line"></div>
+            </div>
+            <div class="flow-step-content">
+              <div class="flow-step-title">Variable Replacement — template becomes a personalised email</div>
+              <div class="flow-step-desc">The resolved block content is substituted into the template body, replacing each <span class="var-pill">{{variable}}</span> placeholder with the actual block text. Standard variables like <span class="var-pill">{{first_name}}</span> and <span class="var-pill">{{profile_name}}</span> are resolved from the lead record directly. The result is a fully assembled, personalised email body ready for delivery.</div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-step-connector">
+              <div class="flow-step-dot">7</div>
+              <div class="flow-step-line"></div>
+            </div>
+            <div class="flow-step-content">
+              <div class="flow-step-title">Delivery — Resend sends the email, Supabase logs it</div>
+              <div class="flow-step-desc">The assembled email is sent via the Resend API. The send event is logged in the <code>{PREFIX}email_logs</code> table (email_id, lead_id, sent_at, status). Email logs older than 365 days are automatically cleaned up by the daily data retention cron. Leads and quiz responses are never auto-deleted.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="callout" style="margin-top:0.5rem;">
+          <strong>What happens if a block is missing?</strong> The edge function falls back to a neutral default block (the same text that would appear in a template without personalisation) rather than breaking delivery. If a Q3 feature tag has no matching block (e.g. an edge case combination), the email sends with the base template copy intact. No emails fail silently due to missing blocks.
+        </div>
+      </div>
+    </details>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 6 — The Math
+    ═══════════════════════════════════════════════ -->
+    <details class="section-card">
+      <summary>
+        <div class="summary-icon">06</div>
+        <div class="summary-text">
+          <span class="summary-title">The Math</span>
+          <span class="summary-desc">Block counts, combination totals, and per-sequence variant calculations</span>
+        </div>
+        <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="section-body">
+
+        <h3 class="section-h3">Block Counts</h3>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Organizer profiles (Broadcast Pro, League Commissioner, Corporate, Community Builder, Education)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">10</div>
+            <div class="stat-label">Emails containing <span class="var-pill">{{profile_block}}</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">50</div>
+            <div class="stat-label">Total profile block variants (5 profiles × 10 emails)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Q1 answer options triggering <span class="var-pill">{{answer_callback_1}}</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Emails containing <span class="var-pill">{{answer_callback_1}}</span> (WELCOME-02, COLD-01, WARM-01, HOT-01)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">16</div>
+            <div class="stat-label">Total answer callback 1 variants (4 answers × 4 emails)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">9</div>
+            <div class="stat-label">Q3 feature tags triggering <span class="var-pill">{{answer_callback_2}}</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Emails containing <span class="var-pill">{{answer_callback_2}}</span> (COLD-06, WARM-05, HOT-04)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">27</div>
+            <div class="stat-label">Total answer callback 2 variants (9 feature tags × 3 emails)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">93</div>
+            <div class="stat-label">Total content block rows in content-blocks.csv (50 + 16 + 27)</div>
+          </div>
+        </div>
+
+        <h3 class="section-h3">Total Unique Email Combinations</h3>
+        <p style="font-size:0.875rem; color:#64748B; margin-bottom:0;">Each lead is identified by: their temperature (3 options), their profile (5 options), their Q1 answer (4 options), and their Q3 top feature tag (9 options). These dimensions determine which variant of each email they receive.</p>
+
+        <div class="equation">
+          <span class="eq-line">3 temperatures (Hot / Warm / Cold)</span>
+          <span class="eq-line">× 5 profiles (Broadcast Pro / League Commissioner / Corporate / Community / Education)</span>
+          <span class="eq-line">× 4 Q1 answers (1a / 1b / 1c / 1d)</span>
+          <span class="eq-line">× 9 Q3 feature tags (streaming-overlay / live-score-updates / custom-branding / website-embed /</span>
+          <span class="eq-line">                     sponsor-banner / participant-import / multiple-formats / shareable-link / mobile-view)</span>
+          <span class="eq-result">= 540 unique lead journeys possible</span>
+        </div>
+
+        <div class="callout">
+          <strong>What "540 unique journeys" means in practice:</strong> Two leads who both receive the Warm Activation sequence and share the Broadcast Pro profile will still receive different emails if one answered Q1 as a live-streamed esports organizer and the other as a league operator — or if one prioritised streaming overlays while the other prioritised custom branding. The 26-email template set expands into 540 meaningfully distinct email experiences across the full lead population.
+        </div>
+
+        <h3 class="section-h3">Per-Sequence Variant Counts</h3>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Sequence</th>
+                <th>Emails</th>
+                <th>Emails w/ Profile Block</th>
+                <th>Emails w/ Callback 1</th>
+                <th>Emails w/ Callback 2</th>
+                <th>Max Variants per Lead in Sequence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name"><span class="tag tag-seq">Welcome</span></td>
+                <td>3</td>
+                <td>2 (W-01, W-02)</td>
+                <td>1 (W-02)</td>
+                <td>0</td>
+                <td>5 profiles × 4 Q1 = <strong style="color:#00CFFF;">20</strong></td>
+              </tr>
+              <tr>
+                <td class="col-name"><span class="tag tag-cold">Cold Nurture</span></td>
+                <td>7</td>
+                <td>3 (C-04, C-05, C-06)</td>
+                <td>1 (C-01)</td>
+                <td>1 (C-06)</td>
+                <td>5 × 4 × 9 = <strong style="color:#00CFFF;">180</strong></td>
+              </tr>
+              <tr>
+                <td class="col-name"><span class="tag tag-warm">Warm Activation</span></td>
+                <td>6</td>
+                <td>3 (W-02, W-03, W-06)</td>
+                <td>1 (W-01)</td>
+                <td>1 (W-05)</td>
+                <td>5 × 4 × 9 = <strong style="color:#00CFFF;">180</strong></td>
+              </tr>
+              <tr>
+                <td class="col-name"><span class="tag tag-hot">Hot Path</span></td>
+                <td>4</td>
+                <td>1 (H-02)</td>
+                <td>1 (H-01)</td>
+                <td>1 (H-04)</td>
+                <td>5 × 4 × 9 = <strong style="color:#00CFFF;">180</strong></td>
+              </tr>
+              <tr>
+                <td class="col-name"><span class="tag tag-seq" style="background:rgba(239,68,68,0.1);color:#EF4444;border-color:rgba(239,68,68,0.2);">Re-Engagement</span></td>
+                <td>3</td>
+                <td>1 (R-02)</td>
+                <td>0</td>
+                <td>0</td>
+                <td>5 profiles = <strong style="color:#00CFFF;">5</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warning" style="margin-top:1.25rem;">
+          <strong>Important distinction:</strong> "Variants" here means unique email body combinations — not unique leads. A single lead always receives the same variant throughout their journey (their profile and answers do not change). The 540 number represents the breadth of distinct experiences across the full lead population, not the count experienced by any single person.
+        </div>
+
+      </div>
+    </details>
+
+  </div><!-- /page-wrapper -->
+
+</body>
+</html>

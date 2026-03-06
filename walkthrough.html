@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Funnel Walkthrough — Bracket Visuals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0E1A;color:#F1F5F9;font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 20% 30%,rgba(0,207,255,0.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(99,102,241,0.06) 0%,transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(0,207,255,0.04) 0%,transparent 50%);background-attachment:fixed}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+a{color:#00CFFF;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:800px;margin:0 auto;padding:48px 24px}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:#64748B;font-size:14px;margin-bottom:40px;transition:color 0.2s}
+.back-link:hover{color:#00CFFF;text-decoration:none}
+.hero{text-align:center;margin-bottom:64px}
+.eyebrow{display:inline-block;padding:5px 14px;background:rgba(0,207,255,0.1);color:#00CFFF;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;border-radius:6px;border:1px solid rgba(0,207,255,0.2);margin-bottom:20px}
+.hero h1{font-size:2.75rem;font-weight:700;letter-spacing:-0.02em;color:#F1F5F9;margin-bottom:16px;line-height:1.15}
+.hero p{font-size:1.125rem;color:#94A3B8;max-width:600px;margin:0 auto;line-height:1.7}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:48px 0}
+.stat-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:24px;text-align:center}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:2.25rem;font-weight:700;color:#00CFFF;display:block;margin-bottom:6px}
+.stat-lbl{font-size:13px;color:#64748B}
+.section{margin-bottom:56px}
+.section-header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.section-num{width:36px;height:36px;border-radius:50%;background:rgba(0,207,255,0.12);border:1px solid rgba(0,207,255,0.25);color:#00CFFF;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section h2{font-size:1.5rem;font-weight:700;color:#F1F5F9}
+.section p{color:#94A3B8;margin-bottom:16px;line-height:1.75}
+.step-list{list-style:none;display:flex;flex-direction:column;gap:16px}
+.step-item{display:flex;gap:16px;padding:20px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:12px}
+.step-icon{width:40px;height:40px;border-radius:10px;background:rgba(0,207,255,0.1);border:1px solid rgba(0,207,255,0.2);color:#00CFFF;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-content h4{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#F1F5F9;margin-bottom:4px}
+.step-content p{font-size:14px;color:#94A3B8;margin:0}
+.data-points{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.data-card{padding:20px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:12px}
+.data-card h4{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:#00CFFF;margin-bottom:8px}
+.data-card p{font-size:14px;color:#94A3B8;margin:0}
+.use-cases{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.use-case{padding:16px 20px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:10px}
+.use-case h4{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:#F1F5F9;margin-bottom:4px}
+.use-case p{font-size:13px;color:#64748B;margin:0}
+.deliverables-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.deliverable{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:10px}
+.del-dot{width:8px;height:8px;border-radius:50%;background:#00CFFF;flex-shrink:0;margin-top:6px}
+.del-text{font-size:13px;color:#94A3B8}
+.del-text strong{color:#F1F5F9;font-weight:500}
+.quick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qs-card{padding:16px;background:rgba(0,207,255,0.05);border:1px solid rgba(0,207,255,0.15);border-radius:10px;text-align:center}
+.qs-num{font-family:'Space Grotesk',sans-serif;font-size:1.75rem;font-weight:700;color:#00CFFF;display:block}
+.qs-lbl{font-size:12px;color:#64748B;text-transform:uppercase;letter-spacing:0.06em}
+@media(max-width:640px){.hero h1{font-size:2rem}.stats-grid{grid-template-columns:1fr 1fr}.data-points{grid-template-columns:1fr}.use-cases{grid-template-columns:1fr}.deliverables-grid{grid-template-columns:1fr}.quick-stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">&#8592; Back to Preview Index</a>
+
+  <div class="hero">
+    <div class="eyebrow">Quiz Funnel Walkthrough</div>
+    <h1>What Kind of Tournament Organizer Are You?</h1>
+    <p>A plain-language guide to how the Bracket Visuals quiz funnel works, why it works, and how to use it to grow your audience of tournament organizers.</p>
+  </div>
+
+  <!-- SECTION 1: WHAT THIS IS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>What This Is</h2>
+    </div>
+    <p>This is a lead magnet quiz funnel built specifically for Bracket Visuals. It is a 7-question diagnostic quiz that identifies which of 5 organizer types a visitor belongs to, then delivers a personalized results page and email sequence tailored to their specific setup, challenges, and feature needs.</p>
+    <p>The quiz is hosted on your website and embedded on landing pages or linked from ads. When a visitor completes the quiz, they enter their email to receive their results. From that point, an automated email sequence follows up with profile-specific content, feature education, and conversion CTAs based on their score.</p>
+    <p>The quiz does three things at once: it generates leads, it qualifies those leads by readiness level (hot, warm, cold), and it segments them by use case (broadcast, league, corporate, community, education) so every follow-up message is directly relevant to who they are.</p>
+  </div>
+
+  <!-- SECTION 2: HOW IT WORKS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>How It Works</h2>
+    </div>
+    <ol class="step-list">
+      <li class="step-item">
+        <div class="step-icon">1</div>
+        <div class="step-content">
+          <h4>Visitor lands on the quiz page</h4>
+          <p>From a website embed, social ad, email link, QR code, or direct URL. The landing page communicates the value proposition in under 10 seconds: a 2-minute quiz that identifies your organizer profile and the exact features built for your setup.</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-icon">2</div>
+        <div class="step-content">
+          <h4>They answer 7 targeted questions</h4>
+          <p>Questions use 6 different interaction types: card selection, scale slider, tag cloud, emoji scale, multiple choice, yes/no toggle, and star rating. Each answer contributes points toward a 0-100 score and applies diagnostic tags that determine their profile match.</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-icon">3</div>
+        <div class="step-content">
+          <h4>They enter their email to unlock results</h4>
+          <p>After the 7th question, the email capture screen appears. The headline references the value they are about to receive: their full organizer profile, their biggest blindspot, and the specific features matched to their setup.</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-icon">4</div>
+        <div class="step-content">
+          <h4>Results are revealed with a branded diagnostic display</h4>
+          <p>The results page shows their profile type (Broadcast Pro, League Commissioner, Corporate Event Coordinator, Community Builder, or Education Organizer) with 5 horizontal capability bars, personalized tips, a hidden insight, and a temperature-appropriate CTA.</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-icon">5</div>
+        <div class="step-content">
+          <h4>An automated email sequence follows up</h4>
+          <p>Based on their score, they enter either the Hot (80-100), Warm (50-79), or Cold (0-49) email sequence. All leads also receive the 3-email Welcome sequence immediately. Emails are personalized with their profile type and specific quiz answers from Q1 and Q3.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- SECTION 3: WHY IT WORKS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Why It Works</h2>
+    </div>
+    <div class="data-points">
+      <div class="data-card">
+        <h4>Quiz funnels convert 3-5x higher than static lead forms</h4>
+        <p>Interactive quizzes consistently outperform gated content because they create a reciprocal exchange: the visitor gives answers, they receive personalized insights. The value is specific to them, not generic.</p>
+      </div>
+      <div class="data-card">
+        <h4>Tournament organizers self-identify as one of 5 clear types</h4>
+        <p>Bracket Visuals serves 5 distinct use cases that rarely overlap. Each type has a different pain point, budget, and feature priority. Segmenting at acquisition means every email is relevant from day one.</p>
+      </div>
+      <div class="data-card">
+        <h4>Personalized emails generate 6x higher transaction rates</h4>
+        <p>The combination of profile blocks and answer callbacks means 26 emails produce over 900 unique personalized variations. Each subscriber experiences a sequence that mirrors their specific situation and priorities.</p>
+      </div>
+      <div class="data-card">
+        <h4>The diagnostic format builds authority with technical buyers</h4>
+        <p>The tournament organizer market skews toward practitioners who think in terms of features, workflows, and operational efficiency. A diagnostic quiz that identifies their exact capability gaps positions Bracket Visuals as the expert, not just the vendor.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: WHERE TO USE IT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Where to Use It</h2>
+    </div>
+    <p>This quiz funnel works across every channel Bracket Visuals uses to reach tournament organizers. Tournament organizers are a distributed audience. Many are not actively browsing software directories. They are on social media, in Discord servers, at gaming events, and searching for help in real time. Meet them where they are.</p>
+    <div class="use-cases">
+      <div class="use-case">
+        <h4>Website Homepage or Nav Bar</h4>
+        <p>"Take the Quiz" in the primary navigation or hero section converts browsers into leads before they reach the pricing page.</p>
+      </div>
+      <div class="use-case">
+        <h4>Social Ads (Facebook, Instagram, TikTok)</h4>
+        <p>"What kind of tournament organizer are you?" is a native-feeling quiz prompt. Run separate creative for esports, league, and corporate audiences using the same quiz URL.</p>
+      </div>
+      <div class="use-case">
+        <h4>Email Signature and Community Links</h4>
+        <p>Add the quiz link to team email signatures, Discord community posts, and Twitch channel descriptions. Passive distribution with no ad spend.</p>
+      </div>
+      <div class="use-case">
+        <h4>Gaming Events and Conventions</h4>
+        <p>Print QR codes linking to the quiz for event booths, sponsor tables, or streaming setups. Captures leads from in-person tournament organizer audiences.</p>
+      </div>
+      <div class="use-case">
+        <h4>YouTube and Twitch Pre-Roll</h4>
+        <p>Video ad hooks built around the quiz ("You've seen a broken bracket kill a live event. Here's why yours doesn't have to be next.") drive quiz traffic from esports and gaming content audiences.</p>
+      </div>
+      <div class="use-case">
+        <h4>Content Marketing (Blog, How-To Guides)</h4>
+        <p>Embed or link to the quiz at the end of any blog post about bracket formats, tournament organization, or esports production. High-intent readers become qualified leads.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: WHAT YOU GET -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>What You Get</h2>
+    </div>
+    <div class="deliverables-grid">
+      <div class="deliverable"><div class="del-dot"></div><div class="del-text"><strong>Vercel-deployable Astro web app</strong> — full quiz funnel with landing page, 7-question quiz, email capture, and 5 result pages</div></div>
+      <div class="deliverable"><div class="del-dot"></div><div class="del-text"><strong>26 personalized emails</strong> across 5 sequences — Welcome, Cold Nurture, Warm Activation, Hot Path, and Re-Engagement</div></div>
+      <div class="deliverable"><div class="del-dot"></div><div class="del-text"><strong>Content block system</strong> — 50 profile blocks and 43 answer callbacks generating over 900 unique email variations</div></div>
+      <div class="deliverable"><div class="del-dot"></div><div class="del-text"><strong>Analytics dashboard</strong> — tracks 8 event types from page view to CTA click with funnel visualization and UTM source reporting</div></div>
+      <div class="deliverable"><div class="del-dot"></div><div class="del-text"><strong>Admin dashboard</strong> at /admin with password protection and Chart.js funnel visualization</div></div>
+      <div class="deliverable"><div class="del-dot"></div><div class="del-text"><strong>Supabase database setup</strong> — all tables, email templates, and content blocks seeded via single npm run setup-db command</div></div>
+      <div class="deliverable"><div class="del-dot"></div><div class="del-text"><strong>Strategy documents</strong> — ad strategy, 30-day social calendar, sales scripts, and growth add-on recommendations</div></div>
+      <div class="deliverable"><div class="del-dot"></div><div class="del-text"><strong>GitHub Pages client preview</strong> — all 9 strategy and copy documents published for client review before deployment</div></div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: QUICK STATS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Quick Stats</h2>
+    </div>
+    <div class="quick-stats">
+      <div class="qs-card"><span class="qs-num">7</span><span class="qs-lbl">Questions</span></div>
+      <div class="qs-card"><span class="qs-num">5</span><span class="qs-lbl">Profiles</span></div>
+      <div class="qs-card"><span class="qs-num">5</span><span class="qs-lbl">Sequences</span></div>
+      <div class="qs-card"><span class="qs-num">26</span><span class="qs-lbl">Emails</span></div>
+      <div class="qs-card"><span class="qs-num">3</span><span class="qs-lbl">Temp Segments</span></div>
+      <div class="qs-card"><span class="qs-num">93</span><span class="qs-lbl">Content Blocks</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

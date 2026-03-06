@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Copy Explainer — Bracket Visuals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0E1A;color:#F1F5F9;font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 20% 30%,rgba(0,207,255,0.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(99,102,241,0.06) 0%,transparent 50%);background-attachment:fixed}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+a{color:#00CFFF;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:820px;margin:0 auto;padding:48px 24px}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:#64748B;font-size:14px;margin-bottom:40px;transition:color 0.2s}
+.back-link:hover{color:#00CFFF;text-decoration:none}
+.page-header{margin-bottom:56px}
+.eyebrow{display:inline-block;padding:4px 12px;background:rgba(0,207,255,0.1);color:#00CFFF;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;border-radius:6px;border:1px solid rgba(0,207,255,0.2);margin-bottom:16px}
+.page-header h1{font-size:2.25rem;font-weight:700;color:#F1F5F9;letter-spacing:-0.02em;margin-bottom:12px}
+.page-header p{font-size:1rem;color:#94A3B8}
+details{margin-bottom:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden}
+details[open]{border-color:rgba(0,207,255,0.2)}
+summary{padding:18px 20px;cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center;font-family:'Space Grotesk',sans-serif;font-size:1.0625rem;font-weight:600;color:#F1F5F9;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"&#9660;";font-size:12px;color:#64748B;transition:transform 0.2s;flex-shrink:0}
+details[open] summary::after{transform:rotate(180deg)}
+summary:hover{color:#00CFFF}
+.details-body{padding:20px 20px 24px;border-top:1px solid rgba(255,255,255,0.06)}
+.details-body p{font-size:14px;color:#94A3B8;margin-bottom:14px;line-height:1.75}
+.details-body p:last-child{margin-bottom:0}
+.q-row{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.q-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.q-label{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.q-num{width:28px;height:28px;border-radius:6px;background:rgba(0,207,255,0.1);border:1px solid rgba(0,207,255,0.2);color:#00CFFF;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.q-text{font-family:'Space Grotesk',sans-serif;font-size:0.9375rem;font-weight:600;color:#F1F5F9}
+.q-reason{font-size:13px;color:#94A3B8;padding-left:38px;line-height:1.65}
+.q-type{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#818CF8;margin-left:8px;font-family:'Space Grotesk',sans-serif}
+.score-table{width:100%;border-collapse:collapse;margin-top:8px}
+.score-table th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#64748B;padding:7px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.07)}
+.score-table td{font-size:13px;color:#94A3B8;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top}
+.score-table td:first-child{color:#F1F5F9;font-weight:500}
+.score-table tr:last-child td{border-bottom:none}
+.technique-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.technique-item{padding:14px 16px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:8px}
+.technique-name{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:#00CFFF;margin-bottom:4px}
+.technique-desc{font-size:13px;color:#94A3B8;line-height:1.6}
+.profile-table{width:100%;border-collapse:collapse}
+.profile-table th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#64748B;padding:8px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.08)}
+.profile-table td{font-size:13px;color:#94A3B8;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.55}
+.profile-table td:first-child{font-family:'JetBrains Mono',monospace;font-size:12px;color:#00CFFF}
+.profile-table td:nth-child(2){color:#F1F5F9;font-weight:500}
+.profile-table tr:last-child td{border-bottom:none}
+@media(max-width:640px){.page-header h1{font-size:1.75rem}.profile-table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">&#8592; Back to Preview Index</a>
+
+  <div class="page-header">
+    <div class="eyebrow">Quiz Copy Explainer</div>
+    <h1>Why Every Word in This Quiz Was Written This Way</h1>
+    <p>A decision log for every copy choice in the Bracket Visuals quiz funnel. Click any section to expand the explanation.</p>
+  </div>
+
+  <!-- SECTION 1: QUESTION RATIONALE -->
+  <details open>
+    <summary>1. Question Rationale <span class="q-type">7 questions</span></summary>
+    <div class="details-body">
+      <p>Each question was selected because it accomplishes one of three goals: profile segmentation (which of the 5 types is this person?), temperature scoring (how urgent and ready are they?), or diagnostic labeling (what specific personalization data do we capture for email callbacks?).</p>
+
+      <div class="q-row">
+        <div class="q-label"><div class="q-num">Q1</div><div class="q-text">What best describes your tournament setup? <span class="q-type">card_selection</span></div></div>
+        <div class="q-reason">The highest-signal segmentation question. Card selection with 4 options maps directly to the 4 primary audience contexts: esports/broadcast, league, corporate, and community/education. This answer is also captured as a diagnostic variable (answer_callback_1) and injected into 4 emails. Placed first because it establishes context for all subsequent questions.</div>
+      </div>
+      <div class="q-row">
+        <div class="q-label"><div class="q-num">Q2</div><div class="q-text">How many events do you organize per year? <span class="q-type">scale_slider</span></div></div>
+        <div class="q-reason">Frequency directly signals buying readiness and product fit. One-time organizers need simplicity. Repeat organizers need templates and efficiency features. The scale slider captures exact nuance (1 event vs. 15+ events) rather than forcing a binary choice. Contributes 15 points to the temperature score.</div>
+      </div>
+      <div class="q-row">
+        <div class="q-label"><div class="q-num">Q3</div><div class="q-text">Which features matter most? <span class="q-type">tag_cloud</span></div></div>
+        <div class="q-reason">Multi-select feature prioritization. The most important diagnostic question because it captures explicit stated preferences rather than inferred ones. Each tag directly maps to a product feature, enabling answer_callback_2 personalization in 3 emails. Placed at Q3 after context is established in Q1-Q2.</div>
+      </div>
+      <div class="q-row">
+        <div class="q-label"><div class="q-num">Q4</div><div class="q-text">How satisfied are you with your current tool? <span class="q-type">emoji_scale</span></div></div>
+        <div class="q-reason">Frustration level is the strongest predictor of buying urgency. An emoji scale is disarming — it feels less evaluative than a numbered scale. "Very frustrated" answers score 15 points and apply hot tags. "Just getting started" answers score 3 and apply cold tags. This question creates the sharpest temperature differentiation in the quiz.</div>
+      </div>
+      <div class="q-row">
+        <div class="q-label"><div class="q-num">Q5</div><div class="q-text">What's your biggest challenge? <span class="q-type">multiple_choice</span></div></div>
+        <div class="q-reason">Single-select challenge identification focuses the mind and forces prioritization. The 4 options map to 4 distinct pain point categories: live event reliability (broadcast pro), professional appearance (brand-focused), rebuild fatigue (league commissioner), and not knowing where to start (beginner). Each option surfaces the most relevant solution to emphasize in follow-up.</div>
+      </div>
+      <div class="q-row">
+        <div class="q-label"><div class="q-num">Q6</div><div class="q-text">Is professional presentation critical? <span class="q-type">yes_no_toggle</span></div></div>
+        <div class="q-reason">Binary toggle is the fastest interaction type and creates a clean premium intent signal. A "yes" answer scores 15 points and applies professional-focus and upgrade-ready tags. This question separates the brand-conscious buyer (who will upgrade) from the function-first buyer (who starts free). Placed late in the quiz after sufficient context is established.</div>
+      </div>
+      <div class="q-row">
+        <div class="q-label"><div class="q-num">Q7</div><div class="q-text">How important is automatic bracket progression? <span class="q-type">star_rating</span></div></div>
+        <div class="q-reason">The final question closes on live update importance — the feature that most distinguishes Bracket Visuals from free alternatives. A 5-star answer scores 15 points and applies essential/broadcast/hot tags. Placing this last creates a strong closing signal: if they rate it 5 stars, they are a hot lead and the email sequence responds accordingly.</div>
+      </div>
+    </div>
+  </details>
+
+  <!-- SECTION 2: ANSWER PSYCHOLOGY -->
+  <details>
+    <summary>2. Answer Psychology</summary>
+    <div class="details-body">
+      <p>Every answer set was written to accomplish two things: feel instantly recognizable to the person the answer describes, and generate useful segmentation data. Answers that feel "close enough" or generic do not produce good segmentation data.</p>
+      <p><strong>Card selection (Q1):</strong> Each card has a description that validates the specific context. "I broadcast on Twitch, YouTube, or similar — production quality matters" signals to the broadcast pro that this quiz was built for them specifically. This recognition increases quiz completion rates because the person feels seen.</p>
+      <p><strong>Tag cloud (Q3):</strong> 9 tags cover the full feature spectrum from "Streaming Overlay (OBS)" (high-intent, specific) to "Mobile-Friendly View" (low-intent, general). The tag selections produce the most granular personalization data in the quiz. Selecting "Sponsor Banner Display" signals a very different buyer than selecting "Shareable Bracket Link."</p>
+      <p><strong>Emoji scale (Q4):</strong> The emoji labels are written to reflect what frustrated organizers actually feel, not sanitized survey language. "Very frustrated — it's holding me back" is more emotionally accurate than "Very dissatisfied." This framing gets more honest answers.</p>
+      <p><strong>Yes/No toggle (Q6):</strong> The "yes" option is "Yes — professional look is non-negotiable" rather than simply "Yes." The added qualifier pre-validates the upgrader mindset before they have committed to anything. It helps the buyer see themselves as someone who cares about quality.</p>
+    </div>
+  </details>
+
+  <!-- SECTION 3: SCORING LOGIC -->
+  <details>
+    <summary>3. Scoring Logic Explained</summary>
+    <div class="details-body">
+      <p>The quiz produces a score from 0 to 100. Higher scores indicate greater urgency, professional investment, and readiness to convert. The scoring was designed to naturally distribute leads across the three temperature bands without artificial manipulation.</p>
+
+      <table class="score-table">
+        <thead><tr><th>Band</th><th>Score Range</th><th>Who Lands Here</th><th>Email Sequence</th></tr></thead>
+        <tbody>
+          <tr><td>Hot</td><td>80-100</td><td>Esports organizers, repeat league commissioners, anyone with a live event in the next 4 weeks and frustration with their current tool</td><td>Hot Path (4 emails, action-oriented, direct CTA)</td></tr>
+          <tr><td>Warm</td><td>50-79</td><td>Regular organizers using a competitor or manual tool, upgrade-ready but not under immediate deadline pressure</td><td>Warm Activation (6 emails, ROI and efficiency focused)</td></tr>
+          <tr><td>Cold</td><td>0-49</td><td>New organizers, infrequent event runners, beginners without an established tool</td><td>Cold Nurture (7 emails, education first, soft offer)</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:16px">The maximum possible score path: Q1 esports (12) + Q2 high frequency (15) + Q3 high-value tags (14) + Q4 very frustrated (15) + Q5 live updates challenge (14) + Q6 yes (15) + Q7 5 stars (15) = 100. This maximum path perfectly describes a Broadcast Pro power user ready to act immediately.</p>
+      <p>The minimum path: Q1 community (5) + Q2 1 event (3) + Q3 low-value tags (3) + Q4 just getting started (3) + Q5 not knowing where to start (5) + Q6 no (7) + Q7 1 star (3) = 29. This minimum perfectly describes a first-time education organizer who needs nurture content, not a direct sales pitch.</p>
+    </div>
+  </details>
+
+  <!-- SECTION 4: EMAIL SEQUENCE STRATEGY -->
+  <details>
+    <summary>4. Email Sequence Strategy</summary>
+    <div class="details-body">
+      <p>The email system uses three layers of personalization that stack on each other: temperature determines which sequence the lead receives, profile blocks customize the content of specific emails within that sequence, and answer callbacks inject specific language from their quiz answers.</p>
+      <p><strong>Why 26 emails across 5 sequences:</strong> Tournament organizers have different lead cycles. A hot lead with an event in 2 weeks needs to convert in days, not weeks. A cold lead who just started organizing needs weeks of education before a soft offer makes sense. Running a single sequence for all leads would either burn hot leads out with slow content or push cold leads away with premature sales pressure.</p>
+      <p><strong>The Welcome sequence (3 emails, all leads):</strong> Every lead gets these three emails regardless of temperature. This ensures baseline profiling, a quick win (tip from their profile), and a soft offer introduction before the temperature-specific sequence begins.</p>
+      <p><strong>Sequence length by temperature:</strong> Cold gets 7 emails (longest) because they need the most education before they are ready to evaluate the tool. Hot gets 4 emails (shortest) because more email volume for an already-ready lead creates friction rather than value. Warm gets 6 emails, matching their medium conversion timeline.</p>
+      <p><strong>Re-engagement sequence:</strong> Three emails sent after the main sequence ends for any lead who has not converted. Uses fresh angles and does not repeat content from the main sequence. Final email is a graceful close, not a guilt trip.</p>
+    </div>
+  </details>
+
+  <!-- SECTION 5: PERSUASION TECHNIQUES -->
+  <details>
+    <summary>5. Persuasion Techniques Used</summary>
+    <div class="details-body">
+      <ul class="technique-list">
+        <li><div class="technique-name">Diagnostic Framing</div><div class="technique-desc">The quiz is positioned as a professional assessment, not a personality test. "What kind of tournament organizer are you" implies there is a real answer with actionable implications. This framing builds authority and frames Bracket Visuals as the expert doing the diagnosing.</div></li>
+        <li><div class="technique-name">Profile Identity Lock-In</div><div class="technique-desc">Naming the 5 profiles (Broadcast Pro, League Commissioner, etc.) creates identity categories that people want to belong to. When the results confirm "You are a Broadcast Pro," the lead has self-identified with a professional archetype. This identity is referenced throughout the email sequence, reinforcing affinity with the profile and its product recommendations.</div></li>
+        <li><div class="technique-name">Hidden Insight (Pattern Interrupt)</div><div class="technique-desc">Each results page includes a "One Thing Most Organizers Miss" section. This unexpected insight surprises the reader and creates a moment of genuine learning, which increases trust and perceived value of the tool before any CTA is shown.</div></li>
+        <li><div class="technique-name">Answer Callbacks (Personalization Mirror)</div><div class="technique-desc">Emails that open with "You mentioned you run live-streamed esports events" reflect the lead's own words back at them in a way that feels like the email was written specifically for them. This technique increases open rates, click rates, and perceived relevance of every email it appears in.</div></li>
+        <li><div class="technique-name">Compounding Value Framing</div><div class="technique-desc">The warm and cold email sequences introduce the "infrastructure vs. practice" framing: manual tools produce events, not systems. This reframe makes the upgrade decision feel like building something permanent rather than spending money on software.</div></li>
+        <li><div class="technique-name">Pre-emptive Objection Handling</div><div class="technique-desc">WARM-03 directly addresses the "I'm happy enough with what I use" objection before it is raised. Addressing objections in educational email content is more effective than handling them in sales conversations because it removes the defensive posture of a sales objection context.</div></li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- SECTION 6: CUSTOMER SEGMENTS -->
+  <details>
+    <summary>6. Customer Segments Explained</summary>
+    <div class="details-body">
+      <p>All 5 profiles with segment IDs, primary characteristics, and product recommendation logic.</p>
+      <table class="profile-table">
+        <thead><tr><th>Segment ID</th><th>Profile Name</th><th>Primary Characteristics</th><th>Product Recommendations</th></tr></thead>
+        <tbody>
+          <tr><td>broadcast-pro</td><td>The Broadcast Pro</td><td>Live-streams esports events, OBS user, production quality focus, technically fluent, professional or semi-professional context</td><td>Live Bracket Embed (OBS source), Custom Branding, Pro Plan for real-time updates and multi-admin</td></tr>
+          <tr><td>league-commissioner</td><td>The League Commissioner</td><td>Manages recurring league with same player pool, multiple seasons per year, admin-heavy, time-poor, community-focused</td><td>Tournament Management Dashboard, Round Robin format, Live Bracket Embed for league website</td></tr>
+          <tr><td>corporate-event-coordinator</td><td>The Corporate Event Coordinator</td><td>HR or event coordinator, company bracket challenge, not a specialist, needs simplicity and professional polish, modest budget</td><td>Single Elimination Bracket (fastest), Free Plan (no budget needed), Starter Plan for larger groups</td></tr>
+          <tr><td>community-builder</td><td>The Community Builder</td><td>Passion-driven organizer, Discord/gaming club context, budget-conscious, community and engagement focus, casual to semi-technical</td><td>Free Plan (zero barrier), Single Elimination, Double Elimination for longer community engagement</td></tr>
+          <tr><td>education-organizer</td><td>The Education Organizer</td><td>Teacher, coach, or student org leader, zero or near-zero budget, simplicity essential, print/projection needs, school competition context</td><td>Free Plan (no cost), Single Elimination (printable), Tournament Management Dashboard (score management)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+</div>
+</body>
+</html>

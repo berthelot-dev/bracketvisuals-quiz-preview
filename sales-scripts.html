@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Scripts — Bracket Visuals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0E1A;color:#F1F5F9;font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 20% 30%,rgba(0,207,255,0.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(99,102,241,0.06) 0%,transparent 50%);background-attachment:fixed}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+a{color:#00CFFF;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:840px;margin:0 auto;padding:48px 24px}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:#64748B;font-size:14px;margin-bottom:40px;transition:color 0.2s}
+.back-link:hover{color:#00CFFF;text-decoration:none}
+.page-header{margin-bottom:56px}
+.eyebrow{display:inline-block;padding:4px 12px;background:rgba(0,207,255,0.1);color:#00CFFF;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;border-radius:6px;border:1px solid rgba(0,207,255,0.2);margin-bottom:16px}
+.page-header h1{font-size:2.25rem;font-weight:700;color:#F1F5F9;letter-spacing:-0.02em;margin-bottom:12px}
+.page-header p{font-size:1rem;color:#94A3B8}
+.section{margin-bottom:56px}
+.section h2{font-size:1.375rem;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.section .desc{font-size:14px;color:#64748B;margin-bottom:24px}
+.temp-badge{display:inline-block;padding:3px 10px;border-radius:5px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px}
+.badge-hot{background:rgba(34,197,94,0.12);color:#22C55E;border:1px solid rgba(34,197,94,0.25)}
+.badge-warm{background:rgba(245,158,11,0.12);color:#F59E0B;border:1px solid rgba(245,158,11,0.25)}
+.badge-cold{background:rgba(96,165,250,0.12);color:#60A5FA;border:1px solid rgba(96,165,250,0.25)}
+.script-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;margin-bottom:20px;overflow:hidden}
+.script-header{padding:16px 20px;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.06)}
+.script-header h3{font-family:'Space Grotesk',sans-serif;font-size:1.0625rem;font-weight:600;color:#F1F5F9;margin-bottom:4px}
+.script-header p{font-size:13px;color:#64748B}
+.script-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+.script-block{border-left:2px solid rgba(0,207,255,0.3);padding-left:16px}
+.block-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#00CFFF;margin-bottom:6px}
+.block-text{font-size:14px;color:#94A3B8;line-height:1.75}
+.block-text em{color:#F1F5F9;font-style:normal;font-weight:500}
+.block-options{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.block-options li{font-size:13px;color:#94A3B8;padding-left:12px;position:relative;line-height:1.6}
+.block-options li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#00CFFF}
+.discovery-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.discovery-list li{font-size:14px;color:#94A3B8;padding-left:16px;position:relative;line-height:1.6}
+.discovery-list li::before{content:"Q:";position:absolute;left:0;color:#00CFFF;font-weight:700;font-size:12px;top:2px}
+.objection-table{width:100%;border-collapse:collapse}
+.objection-table th{font-size:12px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.06em;padding:8px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.08)}
+.objection-table td{font-size:13px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;color:#94A3B8;line-height:1.6}
+.objection-table td:first-child{color:#F1F5F9;font-weight:500;width:30%}
+.objection-table tr:last-child td{border-bottom:none}
+@media(max-width:640px){.page-header h1{font-size:1.75rem}.objection-table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">&#8592; Back to Preview Index</a>
+
+  <div class="page-header">
+    <div class="eyebrow">Sales Scripts</div>
+    <h1>Conversation Frameworks for Hot, Warm, and Cold Leads</h1>
+    <p>Opening lines, discovery questions, objection handling, and follow-up scripts tailored to each temperature segment and organizer profile type.</p>
+  </div>
+
+  <!-- HOT SCRIPT -->
+  <div class="section">
+    <h2>Hot Lead Framework</h2>
+    <div class="desc">Score 80-100. Event in next 1-4 weeks. Frustrated with current tool. Ready to act. Lead with action, not education.</div>
+    <span class="temp-badge badge-hot">Hot — Score 80-100</span>
+
+    <div class="script-card">
+      <div class="script-header">
+        <h3>Opening Lines by Profile</h3>
+        <p>Personalize your opening based on their quiz profile type. Reference what they told you, not a generic pitch.</p>
+      </div>
+      <div class="script-body">
+        <div class="script-block">
+          <div class="block-label">Broadcast Pro</div>
+          <div class="block-text">"Hey [Name], I saw you took our quiz and came in as a Broadcast Pro. You mentioned that getting the bracket to update live during your event is your biggest challenge. I wanted to reach out directly because that is actually the exact problem we built the embed feature to solve."</div>
+        </div>
+        <div class="script-block">
+          <div class="block-label">League Commissioner</div>
+          <div class="block-text">"Hey [Name], your quiz results showed you are running multiple events per year and rebuilding from scratch every time. That is the most common thing we hear from commissioners. I wanted to show you how the template system works specifically for that situation."</div>
+        </div>
+        <div class="script-block">
+          <div class="block-label">Corporate Event Coordinator</div>
+          <div class="block-text">"Hey [Name], you came in as a Corporate Event Coordinator on the quiz. You mentioned professional presentation is non-negotiable. I want to show you how fast we can get you to a polished, shareable bracket before your next event."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header">
+        <h3>Discovery Questions for Hot Leads</h3>
+        <p>You already know a lot from their quiz answers. Use discovery to fill in timeline and logistics, not basics.</p>
+      </div>
+      <div class="script-body">
+        <ul class="discovery-list">
+          <li>When is your next event scheduled? What format are you planning to run?</li>
+          <li>What tool are you currently using for the bracket? What specifically has been frustrating you about it?</li>
+          <li>How many participants are you expecting? Will you need more than one admin to manage scores during the event?</li>
+          <li>Are you streaming or projecting the bracket? Or primarily sharing it via a link?</li>
+          <li>What does a successful event look like for you from a presentation standpoint?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header">
+        <h3>Closing Framework for Hot Leads</h3>
+        <p>Direct, action-oriented. Remove friction. Offer to do the first setup together.</p>
+      </div>
+      <div class="script-body">
+        <div class="script-block">
+          <div class="block-label">The Setup Offer Close</div>
+          <div class="block-text">"Given that your event is in [X weeks], here is what I suggest: let's get your first bracket template configured this week. It takes about an hour. I can walk you through it, or you can do it yourself and I will be on standby if you hit anything. By the end of this week, you will have your template built and tested before the event. Does that work for your timeline?"</div>
+        </div>
+        <div class="script-block">
+          <div class="block-label">The Risk Reversal Close</div>
+          <div class="block-text">"You can start on the free plan and build your first bracket at no cost. If you want to use the live embed or custom branding for the event, that is when the upgrade makes sense. But you do not have to decide that now. Start with the free tier, see how the tool feels, and if it works the way I think it will for your setup, the upgrade decision is easy."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARM SCRIPT -->
+  <div class="section">
+    <h2>Warm Lead Framework</h2>
+    <div class="desc">Score 50-79. Event in 1-3 months. Using a competitor or manual tool. Comparing options. Lead with ROI and efficiency.</div>
+    <span class="temp-badge badge-warm">Warm — Score 50-79</span>
+
+    <div class="script-card">
+      <div class="script-header">
+        <h3>Opening Lines for Warm Leads</h3>
+        <p>Lead with the time cost and the upgrade trigger. Warm leads know they want a better system. Help them make the case for the switch.</p>
+      </div>
+      <div class="script-body">
+        <div class="script-block">
+          <div class="block-label">Time Cost Opener</div>
+          <div class="block-text">"Hey [Name], based on your quiz results, you are running [X] events per year and spending significant time on bracket setup for each one. I wanted to walk you through the template system specifically because organizers at your event volume see the biggest time savings from it."</div>
+        </div>
+        <div class="script-block">
+          <div class="block-label">Feature Gap Opener</div>
+          <div class="block-text">"Hey [Name], your quiz showed that [feature from Q3 answer] is a top priority for you. That specific feature is something your current tool handles differently than Bracket Visuals. I wanted to show you how we approach it because it tends to be the main decision point for organizers making the switch."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header">
+        <h3>Discovery Questions for Warm Leads</h3>
+        <p>Focus on understanding the current workflow and identifying the friction points that matter most to them.</p>
+      </div>
+      <div class="script-body">
+        <ul class="discovery-list">
+          <li>How are you currently managing bracket setup? What does that process look like from start to finish?</li>
+          <li>What tool are you using now? What do you like about it, and what do you wish it did differently?</li>
+          <li>When you think about your next event cycle, what is the one thing you would most like to improve about how your brackets work?</li>
+          <li>Have you tried any other bracket tools? What happened?</li>
+          <li>What would a "perfect" bracket setup look like for the way you run your events?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header">
+        <h3>The ROI Calculation for Warm Leads</h3>
+        <p>Use this framework to help warm leads quantify the cost of staying with their current tool.</p>
+      </div>
+      <div class="script-body">
+        <div class="script-block">
+          <div class="block-label">The Hours Calculation</div>
+          <div class="block-text">"You mentioned you run [X] events per year and each setup takes [Y] hours. That is [X x Y] hours annually on bracket administration. With saved templates and CSV import, most organizers in your situation get that down to under 30 minutes per event. That is [calculate hours saved] hours per year recovered. What would you do with that time?"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLD SCRIPT -->
+  <div class="section">
+    <h2>Cold Lead Framework</h2>
+    <div class="desc">Score 0-49. New or infrequent organizer. Exploring options. No immediate event. Lead with education and confidence-building.</div>
+    <span class="temp-badge badge-cold">Cold — Score 0-49</span>
+
+    <div class="script-card">
+      <div class="script-header">
+        <h3>Opening Lines for Cold Leads</h3>
+        <p>Remove fear and complexity. Cold leads need reassurance that they can do this, not a feature pitch.</p>
+      </div>
+      <div class="script-body">
+        <div class="script-block">
+          <div class="block-label">Beginner Reassurance Opener</div>
+          <div class="block-text">"Hey [Name], your quiz results show you are in the early stages of planning your first or second tournament. I wanted to reach out because a lot of organizers at that stage feel like professional bracket software is more complex than it needs to be. It is not. You can have a fully functional bracket live in under 15 minutes on our free plan. No technical background required."</div>
+        </div>
+        <div class="script-block">
+          <div class="block-label">Education Opener</div>
+          <div class="block-text">"Hey [Name], I noticed you are still figuring out which bracket format makes the most sense for your event. I sent over a quick guide in your email sequence that breaks down the four main formats. Happy to walk you through which one fits your specific situation if that would help."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header">
+        <h3>Discovery Questions for Cold Leads</h3>
+        <p>Understand their timeline, context, and fears. Meet them where they are.</p>
+      </div>
+      <div class="script-body">
+        <ul class="discovery-list">
+          <li>What kind of tournament are you planning? How many participants are you expecting?</li>
+          <li>Do you have a rough timeline for when you want to run it?</li>
+          <li>Have you ever set up a tournament bracket before, or would this be your first time?</li>
+          <li>What is your biggest concern about running the event? What feels most uncertain?</li>
+          <li>Do you have a budget for event tools, or are you looking for a free solution?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJECTION HANDLING -->
+  <div class="section">
+    <h2>Common Objections and Responses</h2>
+    <div class="desc">Standard objections across all temperature segments with direct, non-pushy responses.</div>
+
+    <div class="script-card">
+      <div class="script-body" style="padding:0">
+        <table class="objection-table">
+          <thead>
+            <tr><th>Objection</th><th>Response Framework</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"It's too expensive for what we need."</td>
+              <td>Acknowledge the constraint without abandoning value. "Totally understand. The free plan handles events up to 16 participants with a shareable link and mobile-friendly view. Most organizers start there and upgrade only when their event scale or feature needs grow past it. There is no risk in starting free and seeing if it works for your setup first."</td>
+            </tr>
+            <tr>
+              <td>"I need to think about it / discuss with my team."</td>
+              <td>Surface the real concern and offer to help answer it. "Of course. Is there a specific part of it you want to think through? I have found that the questions that tend to come up are about setup complexity, participant experience, and whether it integrates with [Discord / website / streaming setup]. Happy to address any of those now so you have the full picture before your conversation."</td>
+            </tr>
+            <tr>
+              <td>"I already use Challonge / start.gg / a free tool."</td>
+              <td>Validate their current tool, then highlight the differentiating gap. "Those are solid tools for what they do. The main place organizers in your situation hit a ceiling is [custom branding / live embed / streaming overlay / template reuse]. If that gap is on your list, that is where the comparison tends to favor Bracket Visuals. If it is not on your list, staying where you are makes sense."</td>
+            </tr>
+            <tr>
+              <td>"Our events are small — we don't need something this robust."</td>
+              <td>Reframe around the free plan and future growth. "The free plan is built exactly for smaller events — up to 16 participants, shareable link, mobile view, single elimination. Zero cost. The robustness you are thinking about is in the paid tiers, and you will not need those until your event grows. Start free and the upgrade path is there when you need it."</td>
+            </tr>
+            <tr>
+              <td>"We don't have budget approval right now."</td>
+              <td>Redirect to the free plan as a proof of concept. "No problem at all. The free plan requires no budget approval and no card on file. I would suggest running your next event on it — it proves the concept to your team or administration without any financial commitment. When the upgrade case comes up in a future budget conversation, you will have real event data to support it."</td>
+            </tr>
+            <tr>
+              <td>"We had a bad experience with tournament software before."</td>
+              <td>Acknowledge, then differentiate on the specific failure point. "That is fair. What specifically went wrong? The most common failures I hear about are [crashes during live events / ugly displays / confusing admin interface / no live updates]. If I know which of those applies, I can show you directly how we handle that specific scenario. You should not have to take my word for it."</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

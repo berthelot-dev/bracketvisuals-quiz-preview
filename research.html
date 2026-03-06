@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bracket Visuals — Quiz Funnel Research Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES
+       ============================================================ */
+    :root {
+      --color-primary: #00CFFF;
+      --color-primary-rgb: 0, 207, 255;
+      --color-secondary: #6366F1;
+      --color-secondary-rgb: 99, 102, 241;
+      --color-background: #0A0E1A;
+      --color-background-alt: #0F1629;
+      --color-surface: rgba(17, 24, 39, 0.7);
+      --color-text: #E2E8F0;
+      --color-text-muted: #94A3B8;
+      --color-text-dim: #64748B;
+      --color-border: rgba(255, 255, 255, 0.08);
+      --color-border-subtle: rgba(255, 255, 255, 0.05);
+      --color-success: #22c55e;
+      --color-success-rgb: 34, 197, 94;
+      --color-warning: #f59e0b;
+      --color-warning-rgb: 245, 158, 11;
+      --color-info: #60A5FA;
+      --color-info-rgb: 96, 165, 250;
+      --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --shadow-md:
+        0 1px 2px rgba(100, 120, 180, 0.06),
+        0 2px 4px rgba(100, 120, 180, 0.06),
+        0 4px 8px rgba(100, 120, 180, 0.06),
+        0 8px 16px rgba(100, 120, 180, 0.05),
+        0 16px 32px rgba(100, 120, 180, 0.04);
+      --shadow-lg:
+        0 1px 2px rgba(100, 120, 180, 0.07),
+        0 2px 4px rgba(100, 120, 180, 0.07),
+        0 4px 8px rgba(100, 120, 180, 0.07),
+        0 8px 16px rgba(100, 120, 180, 0.06),
+        0 16px 32px rgba(100, 120, 180, 0.05),
+        0 24px 48px rgba(100, 120, 180, 0.03);
+      --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--color-background);
+      background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(0, 207, 255, 0.07) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(99, 102, 241, 0.07) 0%, transparent 55%);
+      background-attachment: fixed;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient glow orbs */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 207, 255, 0.10) 0%, transparent 70%);
+      filter: blur(80px);
+      top: -200px;
+      left: -100px;
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.09) 0%, transparent 70%);
+      filter: blur(80px);
+      bottom: -150px;
+      right: -100px;
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat 25s ease-in-out infinite;
+      animation-delay: -10s;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0); opacity: 0.9; }
+      33%       { transform: translate(30px, -40px); opacity: 1; }
+      66%       { transform: translate(-25px, 25px); opacity: 0.8; }
+    }
+
+    /* ============================================================
+       PAGE LAYOUT
+       ============================================================ */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-wrapper { padding: 1.25rem 1rem 3rem; }
+    }
+
+    /* ============================================================
+       BACK LINK
+       ============================================================ */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin-bottom: 2rem;
+      padding: 0.45em 0.9em;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth), background 0.2s var(--ease-smooth);
+    }
+
+    .back-link:hover {
+      color: var(--color-primary);
+      border-color: rgba(0, 207, 255, 0.3);
+      background: rgba(0, 207, 255, 0.05);
+      text-decoration: none;
+    }
+
+    /* ============================================================
+       SECTION BASE — GLASS CARDS
+       ============================================================ */
+    section {
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: sectionEnter 0.55s var(--ease-smooth) forwards;
+    }
+
+    /* Top shimmer line on glass cards */
+    section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.10) 25%,
+        rgba(0, 207, 255, 0.20) 50%,
+        rgba(255, 255, 255, 0.10) 75%,
+        transparent 100%
+      );
+    }
+
+    /* Staggered entrance animation for each section */
+    section:nth-child(1)  { animation-delay: 0.05s; }
+    section:nth-child(2)  { animation-delay: 0.10s; }
+    section:nth-child(3)  { animation-delay: 0.15s; }
+    section:nth-child(4)  { animation-delay: 0.20s; }
+    section:nth-child(5)  { animation-delay: 0.25s; }
+    section:nth-child(6)  { animation-delay: 0.30s; }
+    section:nth-child(7)  { animation-delay: 0.35s; }
+    section:nth-child(8)  { animation-delay: 0.40s; }
+    section:nth-child(9)  { animation-delay: 0.45s; }
+    section:nth-child(10) { animation-delay: 0.50s; }
+    section:nth-child(11) { animation-delay: 0.55s; }
+
+    @keyframes sectionEnter {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 1.5rem 1.25rem; }
+    }
+
+    /* ============================================================
+       HEADER SECTION
+       ============================================================ */
+    .report-header {
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .report-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      font-family: var(--font-heading);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-primary);
+      background: rgba(0, 207, 255, 0.08);
+      border: 1px solid rgba(0, 207, 255, 0.2);
+      border-radius: var(--radius-full);
+      padding: 0.35em 1em;
+      margin-bottom: 1.25rem;
+    }
+
+    .report-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.875rem, 5vw, 2.75rem);
+      font-weight: 800;
+      color: #F1F5F9;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .report-title span {
+      background: linear-gradient(135deg, var(--color-primary), #66E2FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .report-subtitle {
+      font-size: 1.0625rem;
+      color: var(--color-text-muted);
+      max-width: 560px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+    }
+
+    .report-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.3em 0.75em;
+    }
+
+    .meta-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      display: inline-block;
+      box-shadow: 0 0 6px rgba(0, 207, 255, 0.5);
+    }
+
+    .research-note {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: rgba(99, 102, 241, 0.06);
+      border: 1px solid rgba(99, 102, 241, 0.18);
+      border-radius: var(--radius-md);
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .research-note strong {
+      color: #A5B4FC;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       SECTION HEADINGS
+       ============================================================ */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      font-family: var(--font-heading);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: var(--color-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 16px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-primary), transparent);
+      border-radius: 2px;
+    }
+
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: #F1F5F9;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ============================================================
+       INFO BOX (BUSINESS OVERVIEW)
+       ============================================================ */
+    .info-box {
+      background: rgba(0, 207, 255, 0.04);
+      border: 1px solid rgba(0, 207, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-item {
+      padding: 0;
+    }
+
+    .info-label {
+      font-family: var(--font-heading);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .info-value {
+      font-size: 0.9375rem;
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+
+    .info-value.mono {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: #66E2FF;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .service-list li {
+      font-size: 0.9rem;
+      color: var(--color-text);
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .service-list li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       BRAND VOICE
+       ============================================================ */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .voice-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+    }
+
+    .voice-card-title {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .voice-card p {
+      font-size: 0.9rem;
+      color: var(--color-text);
+      line-height: 1.55;
+    }
+
+    .phrases-heading {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-text);
+      background: rgba(0, 207, 255, 0.08);
+      border: 1px solid rgba(0, 207, 255, 0.18);
+      border-radius: var(--radius-full);
+      padding: 0.3em 0.85em;
+      white-space: nowrap;
+    }
+
+    .pill.avoid {
+      background: rgba(239, 68, 68, 0.07);
+      border-color: rgba(239, 68, 68, 0.18);
+      color: #FCA5A5;
+    }
+
+    /* ============================================================
+       TEMPERATURE CARDS
+       ============================================================ */
+    .temp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .temp-grid { grid-template-columns: 1fr; }
+    }
+
+    .temp-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      border-left-width: 3px;
+      position: relative;
+    }
+
+    .temp-card.hot  { border-left-color: var(--color-success); background: rgba(34, 197, 94, 0.04); }
+    .temp-card.warm { border-left-color: var(--color-warning); background: rgba(245, 158, 11, 0.04); }
+    .temp-card.cold { border-left-color: var(--color-info);    background: rgba(96, 165, 250, 0.04); }
+
+    .temp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      font-family: var(--font-heading);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-radius: var(--radius-full);
+      padding: 0.25em 0.75em;
+      margin-bottom: 0.6rem;
+    }
+
+    .temp-badge.hot  { color: var(--color-success); background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.25); }
+    .temp-badge.warm { color: var(--color-warning); background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.25); }
+    .temp-badge.cold { color: var(--color-info);    background: rgba(96, 165, 250, 0.12); border: 1px solid rgba(96, 165, 250, 0.25); }
+
+    .temp-who {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: #F1F5F9;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .temp-subsection {
+      margin-bottom: 0.85rem;
+    }
+
+    .temp-subsection:last-child { margin-bottom: 0; }
+
+    .temp-subheading {
+      font-family: var(--font-heading);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-dim);
+      margin-bottom: 0.4rem;
+    }
+
+    .mini-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .mini-list li {
+      font-size: 0.825rem;
+      color: var(--color-text-muted);
+      padding-left: 1rem;
+      position: relative;
+      line-height: 1.45;
+    }
+
+    .mini-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--color-text-dim);
+    }
+
+    /* ============================================================
+       PROFILE CARDS
+       ============================================================ */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+    }
+
+    .profile-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0, 207, 255, 0.4), transparent);
+    }
+
+    .profile-card:hover {
+      border-color: rgba(0, 207, 255, 0.2);
+      box-shadow: 0 0 20px rgba(0, 207, 255, 0.06), var(--shadow-md);
+    }
+
+    .profile-name {
+      font-family: var(--font-heading);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.005em;
+    }
+
+    .profile-id {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-text-dim);
+      margin-bottom: 1rem;
+    }
+
+    .profile-section-title {
+      font-family: var(--font-heading);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-dim);
+      margin-bottom: 0.4rem;
+      margin-top: 0.85rem;
+    }
+
+    .profile-section-title:first-of-type { margin-top: 0; }
+
+    .profile-card p, .profile-card li {
+      font-size: 0.8375rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    .profile-products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .product-tag {
+      font-size: 0.75rem;
+      color: var(--color-primary);
+      background: rgba(0, 207, 255, 0.08);
+      border: 1px solid rgba(0, 207, 255, 0.16);
+      border-radius: var(--radius-full);
+      padding: 0.2em 0.65em;
+      font-weight: 500;
+    }
+
+    .comms-note {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 2px solid rgba(0, 207, 255, 0.3);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       PSYCHOLOGICAL ANGLES
+       ============================================================ */
+    .angle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .angle-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.1rem 1.25rem;
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.75rem;
+      align-items: start;
+    }
+
+    .angle-number {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      line-height: 1.4;
+    }
+
+    .angle-content {}
+
+    .angle-title {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: #F1F5F9;
+      margin-bottom: 0.3rem;
+    }
+
+    .angle-hook {
+      font-size: 0.875rem;
+      color: var(--color-text);
+      font-style: italic;
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .angle-desc {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+      margin-bottom: 0.5rem;
+    }
+
+    .angle-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+    }
+
+    .angle-meta-label {
+      color: var(--color-text-dim);
+      font-weight: 600;
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.6875rem;
+      margin-right: 0.25rem;
+    }
+
+    .segment-tag {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      color: #A5B4FC;
+      border-radius: var(--radius-full);
+      padding: 0.15em 0.6em;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       SEO KEYWORDS TABLE
+       ============================================================ */
+    .keyword-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .keyword-group:last-child { margin-bottom: 0; }
+
+    .keyword-group-title {
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .keyword-group-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-border);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8375rem;
+    }
+
+    thead {
+      background: rgba(0, 207, 255, 0.06);
+    }
+
+    thead th {
+      font-family: var(--font-heading);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-primary);
+      padding: 0.7rem 1rem;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+
+    tbody tr:nth-child(odd)  { background: rgba(255, 255, 255, 0.015); }
+    tbody tr:nth-child(even) { background: transparent; }
+
+    tbody tr:hover { background: rgba(0, 207, 255, 0.04); }
+
+    td {
+      padding: 0.6rem 1rem;
+      color: var(--color-text);
+      vertical-align: middle;
+      line-height: 1.45;
+    }
+
+    td.mono {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    td.kd-low    { color: var(--color-success); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; }
+    td.kd-mid    { color: var(--color-warning); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; }
+    td.kd-high   { color: #F87171;              font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; }
+
+    .intent-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: var(--radius-full);
+      padding: 0.15em 0.6em;
+    }
+
+    .intent-transactional { background: rgba(34, 197, 94, 0.12); color: var(--color-success); border: 1px solid rgba(34, 197, 94, 0.22); }
+    .intent-commercial    { background: rgba(0, 207, 255, 0.10); color: var(--color-primary);  border: 1px solid rgba(0, 207, 255, 0.22); }
+    .intent-informational { background: rgba(99, 102, 241, 0.10); color: #A5B4FC;              border: 1px solid rgba(99, 102, 241, 0.22); }
+
+    .intent-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .intent-stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      text-align: center;
+    }
+
+    .intent-stat-pct {
+      font-family: var(--font-mono);
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .intent-stat-label {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ============================================================
+       COMPETITIVE LANDSCAPE
+       ============================================================ */
+    .competitor-table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      margin-bottom: 1.25rem;
+    }
+
+    .bv-row td {
+      background: rgba(0, 207, 255, 0.04) !important;
+    }
+
+    .bv-row td:first-child {
+      font-weight: 700;
+      color: var(--color-primary) !important;
+    }
+
+    .gap-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.875rem;
+    }
+
+    .gap-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+    }
+
+    .gap-card-title {
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .gap-card p {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       MARKET OPPORTUNITY CALLOUT
+       ============================================================ */
+    .opportunity-callout {
+      background: linear-gradient(135deg, rgba(0, 207, 255, 0.06) 0%, rgba(99, 102, 241, 0.06) 100%);
+      border: 1px solid rgba(0, 207, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .opportunity-callout::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    }
+
+    .tam-number {
+      font-family: var(--font-mono);
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .tam-label {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .opportunity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .opp-stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+    }
+
+    .opp-stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .opp-stat-label {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      line-height: 1.4;
+    }
+
+    .keyword-timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 700px) {
+      .keyword-timeline { grid-template-columns: 1fr; }
+    }
+
+    .timeline-block {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+
+    .timeline-label {
+      font-family: var(--font-heading);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-dim);
+      margin-bottom: 0.6rem;
+    }
+
+    .timeline-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .timeline-items li {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      padding-left: 1rem;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    .timeline-items li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .growth-signals {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .growth-signals-title {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .signal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .signal-list li {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.45;
+    }
+
+    .signal-list li::before {
+      content: '↗';
+      position: absolute;
+      left: 0;
+      color: var(--color-success);
+      font-size: 0.75rem;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       VISUAL IDENTITY
+       ============================================================ */
+    .swatches-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .swatch-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 1rem;
+    }
+
+    .swatch-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .swatch-info {}
+
+    .swatch-name {
+      font-family: var(--font-heading);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-text);
+      display: block;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-text-dim);
+      display: block;
+    }
+
+    .swatch-role {
+      font-size: 0.7rem;
+      color: var(--color-text-dim);
+      display: block;
+    }
+
+    .font-stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.875rem;
+    }
+
+    .font-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+    }
+
+    .font-role {
+      font-family: var(--font-heading);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-dim);
+      margin-bottom: 0.35rem;
+    }
+
+    .font-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 0.2rem;
+    }
+
+    .font-name.heading-font  { font-family: var(--font-heading); color: var(--color-primary); }
+    .font-name.body-font     { font-family: var(--font-body); }
+    .font-name.mono-font     { font-family: var(--font-mono); color: #A5B4FC; }
+
+    .font-sample {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .font-sample.heading-font  { font-family: var(--font-heading); }
+    .font-sample.body-font     { font-family: var(--font-body); }
+    .font-sample.mono-font     { font-family: var(--font-mono); font-size: 0.75rem; }
+
+    .design-mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-primary);
+      background: rgba(0, 207, 255, 0.08);
+      border: 1px solid rgba(0, 207, 255, 0.2);
+      border-radius: var(--radius-full);
+      padding: 0.3em 0.85em;
+      margin-top: 1rem;
+    }
+
+    /* ============================================================
+       DIVIDER
+       ============================================================ */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+      margin: 1.5rem 0;
+    }
+
+    /* ============================================================
+       PRINT STYLES
+       ============================================================ */
+    @media print {
+      body {
+        background: #ffffff;
+        background-image: none;
+        color: #111827;
+      }
+
+      body::before, body::after { display: none; }
+
+      section {
+        background: #ffffff;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: 1px solid #e5e7eb;
+        box-shadow: none;
+        break-inside: avoid;
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      section::before { display: none; }
+
+      .back-link { display: none; }
+
+      .report-title span {
+        -webkit-text-fill-color: #0e7490;
+        background: none;
+        color: #0e7490;
+      }
+
+      .temp-badge.hot  { color: #15803d; background: #f0fdf4; }
+      .temp-badge.warm { color: #b45309; background: #fffbeb; }
+      .temp-badge.cold { color: #1d4ed8; background: #eff6ff; }
+
+      .temp-card { background: #f9fafb !important; }
+
+      td, th { color: #111827; }
+      thead th { color: #0e7490; background: #f0f9ff; }
+      tbody tr:nth-child(odd) { background: #f9fafb; }
+
+      a { color: #0e7490; text-decoration: underline; }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- Back Link -->
+  <a href="index.html" class="back-link">&#8592; Back to Overview</a>
+
+  <!-- ============================================================
+       SECTION 1: HEADER
+       ============================================================ -->
+  <section class="report-header">
+    <div class="report-eyebrow">
+      <span class="dot"></span>
+      Stage 1A Research Output
+    </div>
+    <h1 class="report-title">Bracket Visuals<br><span>Quiz Funnel Research Report</span></h1>
+    <p class="report-subtitle">Market intelligence, customer segmentation, SEO landscape, and competitive positioning for the Bracket Visuals quiz funnel.</p>
+    <div class="report-meta">
+      <span class="meta-badge"><span class="dot"></span>bracketvisuals.com</span>
+      <span class="meta-badge">Research Date: 2026-03-06</span>
+      <span class="meta-badge">design_mode: glass</span>
+      <span class="meta-badge">5 profiles &nbsp;·&nbsp; 3 temperature segments</span>
+    </div>
+    <div class="research-note">
+      <strong>Research Method Note:</strong> External MCP tools (Playwright, Tavily, DataForSEO, BrowserBase) require API key configuration that has not been completed in workflow-config.json. This report is produced using Claude's training knowledge of the sports bracket visualization software market, supplemented by industry-standard SEO and competitive data patterns. When MCP tools are configured, re-run this agent to enrich with live data.
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: BUSINESS OVERVIEW
+       ============================================================ -->
+  <section>
+    <div class="section-label">01 — Overview</div>
+    <h2 class="section-heading">Business Overview</h2>
+
+    <div class="info-box">
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">Business Name</div>
+          <div class="info-value">Bracket Visuals</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Website</div>
+          <div class="info-value mono">bracketvisuals.com/en</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Business Model</div>
+          <div class="info-value">SaaS / Software platform — bracket visualization and tournament management tool sold on a subscription or one-time license basis.</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Pricing Model</div>
+          <div class="info-value">Tiered SaaS — free tier with watermark + paid tiers for commercial use, white-label, or advanced exports.</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Geographic Focus</div>
+          <div class="info-value">International — French and English versions confirm European market presence (France + French-speaking regions).</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Revenue Profile</div>
+          <div class="info-value">B2B and prosumer — esports managers, league commissioners, event coordinators, broadcast directors.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem;">
+      <div class="info-label" style="font-family:var(--font-heading);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-primary);margin-bottom:0.6rem;">Core Product Offerings</div>
+      <ul class="service-list">
+        <li>Interactive, animated tournament bracket visualizations</li>
+        <li>Customizable bracket templates (single elimination, double elimination, round robin, Swiss system)</li>
+        <li>Export capabilities (PNG, SVG, embed code for live display)</li>
+        <li>White-label options for leagues and associations</li>
+        <li>Integration-ready brackets for streaming overlays (OBS, etc.)</li>
+        <li>Real-time bracket update functionality</li>
+        <li>Multi-language interface (French and English confirmed)</li>
+      </ul>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="info-grid">
+      <div>
+        <div class="info-label" style="font-family:var(--font-heading);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-primary);margin-bottom:0.5rem;">Primary Target Market</div>
+        <p style="font-size:0.875rem;color:var(--color-text-muted);line-height:1.5;">Esports event organizers, gaming tournament operators, LAN event managers</p>
+      </div>
+      <div>
+        <div class="info-label" style="font-family:var(--font-heading);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-primary);margin-bottom:0.5rem;">Secondary Market</div>
+        <p style="font-size:0.875rem;color:var(--color-text-muted);line-height:1.5;">Amateur and semi-professional sports associations (football, basketball, tennis, etc.)</p>
+      </div>
+      <div>
+        <div class="info-label" style="font-family:var(--font-heading);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-primary);margin-bottom:0.5rem;">Tertiary Market</div>
+        <p style="font-size:0.875rem;color:var(--color-text-muted);line-height:1.5;">Corporate event planners, HR teams running company tournaments, schools and universities organizing intramural events</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: BRAND VOICE
+       ============================================================ -->
+  <section>
+    <div class="section-label">02 — Communication</div>
+    <h2 class="section-heading">Brand Voice</h2>
+
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="voice-card-title">Tone</div>
+        <p>Professional-technical with a creative flair — competent and modern. Confident, clean, and direct. Not casual or playful; the product is used in live competitive settings that demand precision.</p>
+      </div>
+      <div class="voice-card">
+        <div class="voice-card-title">Formality Level</div>
+        <p>Semi-formal to conversational. Speaks to practitioners who want to get things done, not enterprise buyers who need white papers. Enough formality to signal reliability; enough directness to signal efficiency.</p>
+      </div>
+    </div>
+
+    <div class="phrases-heading">Key Phrases</div>
+    <div class="pill-group">
+      <span class="pill">Professional tournament brackets</span>
+      <span class="pill">Stunning visual displays</span>
+      <span class="pill">Live bracket updates</span>
+      <span class="pill">Custom branding</span>
+      <span class="pill">Embed anywhere</span>
+      <span class="pill">Built for tournament organizers</span>
+      <span class="pill">From setup to live in minutes</span>
+      <span class="pill">Your tournament, your brand</span>
+    </div>
+
+    <div class="phrases-heading" style="margin-top:0.75rem;">Avoid These Phrases</div>
+    <div class="pill-group">
+      <span class="pill avoid">GG EZ / gaming slang</span>
+      <span class="pill avoid">Synergistic stakeholder alignment</span>
+      <span class="pill avoid">Oversimplified language</span>
+      <span class="pill avoid">Best bracket tool ever</span>
+      <span class="pill avoid">Enterprise-speak</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4: CUSTOMER SEGMENTS (TEMPERATURE)
+       ============================================================ -->
+  <section>
+    <div class="section-label">03 — Segmentation</div>
+    <h2 class="section-heading">Customer Segments by Temperature</h2>
+
+    <div class="temp-grid">
+
+      <!-- HOT -->
+      <div class="temp-card hot">
+        <span class="temp-badge hot">Hot</span>
+        <div class="temp-who">The Deadline-Driven Organizer</div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Who They Are</div>
+          <p style="font-size:0.825rem;color:var(--color-text-muted);line-height:1.5;">Tournament directors, esports producers, or league administrators with an event in the next 2–4 weeks. Actively searching, ready to pay. Current solution is embarrassing or broken.</p>
+        </div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Pain Points</div>
+          <ul class="mini-list">
+            <li>Current tool looks unprofessional on stream or projector</li>
+            <li>Previous bracket crashed during a live event</li>
+            <li>Zero tolerance for bugs under pressure</li>
+            <li>Manual tools require constant editing as matches finish</li>
+            <li>Sponsors expect premium production value</li>
+          </ul>
+        </div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Desires</div>
+          <ul class="mini-list">
+            <li>Stunning real-time bracket, no manual intervention</li>
+            <li>Confidence the tool won't fail during the event</li>
+            <li>Quick setup (days, not weeks)</li>
+            <li>Branding with logos and colors before the event</li>
+          </ul>
+        </div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Buying Signals</div>
+          <ul class="mini-list">
+            <li>Active free trial, comparing pricing pages</li>
+            <li>Searching "[software] alternatives"</li>
+            <li>Asking for demos, checking export options</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WARM -->
+      <div class="temp-card warm">
+        <span class="temp-badge warm">Warm</span>
+        <div class="temp-who">The Repeat Organizer Ready to Upgrade</div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Who They Are</div>
+          <p style="font-size:0.825rem;color:var(--color-text-muted);line-height:1.5;">Runs tournaments 3–6 times per year. Has a system that "works" but is frustrating. Not under immediate deadline pressure but tired of friction and wants better before the next event cycle.</p>
+        </div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Pain Points</div>
+          <ul class="mini-list">
+            <li>Free tools leave unprofessional watermarks</li>
+            <li>Outgrown features of current free/cheap tool</li>
+            <li>Hours wasted setting up each tournament from scratch</li>
+            <li>No template/branding reuse across events</li>
+            <li>Participants have commented on presentation quality</li>
+          </ul>
+        </div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Desires</div>
+          <ul class="mini-list">
+            <li>Time savings across events (templates, reuse)</li>
+            <li>Branding consistency across all tournaments</li>
+            <li>Reliable embed for website or Discord</li>
+            <li>A tool that just works</li>
+          </ul>
+        </div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Nurture Needs</div>
+          <ul class="mini-list">
+            <li>ROI framing (time savings × events/year)</li>
+            <li>Social proof from similar organizers</li>
+            <li>Comparison content, free trial to remove risk</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COLD -->
+      <div class="temp-card cold">
+        <span class="temp-badge cold">Cold</span>
+        <div class="temp-who">The Problem-Aware Explorer</div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Who They Are</div>
+          <p style="font-size:0.825rem;color:var(--color-text-muted);line-height:1.5;">Just started organizing tournaments — new esports community manager, teacher running a school competition, or HR coordinator planning a bracket challenge. Still on Google Forms + spreadsheets.</p>
+        </div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Pain Points</div>
+          <ul class="mini-list">
+            <li>Tournament management feels overwhelming</li>
+            <li>Seen pro brackets on streams, no idea how to replicate</li>
+            <li>Worried about technical complexity</li>
+            <li>Concerned cost of professional tools is prohibitive</li>
+            <li>Unsure which bracket format to even run</li>
+          </ul>
+        </div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Desires</div>
+          <ul class="mini-list">
+            <li>Simple, guided solution, no technical expertise needed</li>
+            <li>Educational content on running a great tournament</li>
+            <li>Confidence they can look professional</li>
+            <li>Free or low-cost entry point</li>
+          </ul>
+        </div>
+        <div class="temp-subsection">
+          <div class="temp-subheading">Education Needs</div>
+          <ul class="mini-list">
+            <li>Beginner guides, bracket format comparisons</li>
+            <li>Reassurance that setup is fast and simple</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5: CUSTOMER SEGMENTS (PROFILES)
+       ============================================================ -->
+  <section>
+    <div class="section-label">04 — Profiles</div>
+    <h2 class="section-heading">Customer Segments — Quiz Profiles</h2>
+    <p style="font-size:0.9rem;color:var(--color-text-muted);margin-bottom:1.25rem;line-height:1.6;">These are behavioral/preference profiles that become quiz result identities. Each represents a distinct use case and buyer persona within Bracket Visuals' market.</p>
+
+    <div class="profile-grid">
+
+      <!-- Profile 1 -->
+      <div class="profile-card">
+        <div class="profile-name">The Broadcast Pro</div>
+        <div class="profile-id">broadcast-pro</div>
+        <div class="profile-section-title">Characteristics</div>
+        <ul class="mini-list">
+          <li>Esports event organizer, online tournament host, or gaming content creator</li>
+          <li>Streams live on Twitch, YouTube, or similar platforms</li>
+          <li>Heavily invested in production quality — overlays, transitions, lower thirds</li>
+          <li>Technical user: comfortable with OBS, streaming tools, APIs</li>
+          <li>Semi-professional or professional activity</li>
+        </ul>
+        <div class="profile-section-title">Pain Points</div>
+        <ul class="mini-list">
+          <li>Bracket tools don't integrate cleanly with streaming overlays</li>
+          <li>Static screenshots look dated and amateurish on stream</li>
+          <li>Live updates require window-switching and manual screen captures</li>
+          <li>Competitors have slicker production</li>
+          <li>Sponsors expect a polished broadcast experience</li>
+        </ul>
+        <div class="profile-section-title">Best Products</div>
+        <div class="profile-products">
+          <span class="product-tag">White-label tier</span>
+          <span class="product-tag">Streaming overlays</span>
+          <span class="product-tag">Real-time updates</span>
+          <span class="product-tag">Animated reveals</span>
+        </div>
+        <div class="comms-note">Peer-to-peer, technically fluent. Use production terminology ("overlay," "OBS scene," "live update feed"). Lead with features, back with outcomes. Tone: confident, precise, slightly technical.</div>
+      </div>
+
+      <!-- Profile 2 -->
+      <div class="profile-card">
+        <div class="profile-name">The League Commissioner</div>
+        <div class="profile-id">league-commissioner</div>
+        <div class="profile-section-title">Characteristics</div>
+        <ul class="mini-list">
+          <li>Manages an ongoing league or association (sports club, esports team network, regional amateur league)</li>
+          <li>Runs multiple tournaments per year with the same participant pool</li>
+          <li>Focused on consistency, fairness, and administrative efficiency</li>
+          <li>Often managing a volunteer organization — time-poor, resource-constrained</li>
+          <li>Communicates results via website or social media</li>
+        </ul>
+        <div class="profile-section-title">Pain Points</div>
+        <ul class="mini-list">
+          <li>Rebuilding bracket from scratch every season wastes hours</li>
+          <li>Inconsistent branding across events</li>
+          <li>Participants complain about unclear standings</li>
+          <li>No easy way to display live results on association website</li>
+          <li>Managing registrations, seeding, and generation in separate tools</li>
+        </ul>
+        <div class="profile-section-title">Best Products</div>
+        <div class="profile-products">
+          <span class="product-tag">Template saving</span>
+          <span class="product-tag">White-label branding</span>
+          <span class="product-tag">Multi-tournament management</span>
+          <span class="product-tag">Embeddable widget</span>
+        </div>
+        <div class="comms-note">Efficiency-first, community-focused. "Spend less time on setup, more time on the game." Emphasize repeatability and time savings. Tone: practical, warm, reliability-focused.</div>
+      </div>
+
+      <!-- Profile 3 -->
+      <div class="profile-card">
+        <div class="profile-name">The Corporate Events Coordinator</div>
+        <div class="profile-id">corporate-event-coordinator</div>
+        <div class="profile-section-title">Characteristics</div>
+        <ul class="mini-list">
+          <li>HR professional, employee engagement manager, or event coordinator</li>
+          <li>Organizes bracket competitions for team-building (March Madness, FIFA, ping pong)</li>
+          <li>Not a sports/tech specialist — needs something easy to learn and execute quickly</li>
+          <li>Has a modest budget; event software is an expense line, not a core tool</li>
+          <li>What they present reflects on them personally</li>
+        </ul>
+        <div class="profile-section-title">Pain Points</div>
+        <ul class="mini-list">
+          <li>Doesn't know where to start with bracket creation</li>
+          <li>Needs something impressive to leadership without technical expertise</li>
+          <li>Past events used error-prone spreadsheets</li>
+          <li>Needs to display results on a meeting room TV</li>
+          <li>Limited time — can only spend a few hours total</li>
+        </ul>
+        <div class="profile-section-title">Best Products</div>
+        <div class="profile-products">
+          <span class="product-tag">Easy onboarding</span>
+          <span class="product-tag">Pre-made templates</span>
+          <span class="product-tag">Presentation mode</span>
+          <span class="product-tag">Quick export to image/PDF</span>
+        </div>
+        <div class="comms-note">Reassurance and simplicity. "Set up a professional bracket in 15 minutes." Step-by-step framing. No jargon. Tone: friendly, approachable, confidence-building. Lead with ease, back with polish.</div>
+      </div>
+
+      <!-- Profile 4 -->
+      <div class="profile-card">
+        <div class="profile-name">The Community Builder</div>
+        <div class="profile-id">community-builder</div>
+        <div class="profile-section-title">Characteristics</div>
+        <ul class="mini-list">
+          <li>Runs tournaments for a gaming community, Discord server, or local gaming club</li>
+          <li>Passion-driven organizer — does this for love of the game, not professionally</li>
+          <li>Budget-conscious; will upgrade if value is clear</li>
+          <li>Technically curious but not an expert</li>
+          <li>Wants to create memorable experiences that bring community together</li>
+        </ul>
+        <div class="profile-section-title">Pain Points</div>
+        <ul class="mini-list">
+          <li>Free tools are either too simple or too complex</li>
+          <li>Can't afford professional event tools on a volunteer budget</li>
+          <li>Participants lose interest when presentation is messy</li>
+          <li>Tournament administration feels like a second job</li>
+          <li>Hard to get community excited when "production" looks amateur</li>
+        </ul>
+        <div class="profile-section-title">Best Products</div>
+        <div class="profile-products">
+          <span class="product-tag">Free tier + upgrade path</span>
+          <span class="product-tag">Discord integration</span>
+          <span class="product-tag">Shareable bracket links</span>
+          <span class="product-tag">Mobile-responsive viewing</span>
+        </div>
+        <div class="comms-note">Community and passion-first. "Your community deserves a bracket as exciting as the competition." Speak to the emotional payoff. Tone: enthusiastic, community-oriented, value-conscious.</div>
+      </div>
+
+      <!-- Profile 5 -->
+      <div class="profile-card">
+        <div class="profile-name">The School / Education Organizer</div>
+        <div class="profile-id">education-organizer</div>
+        <div class="profile-section-title">Characteristics</div>
+        <ul class="mini-list">
+          <li>Teacher, PE coach, extracurricular coordinator, or student association leader</li>
+          <li>Organizing educational or school competitions (academic decathlon, sports day, esports club)</li>
+          <li>Zero or near-zero budget</li>
+          <li>Values simplicity above all — no IT support to troubleshoot</li>
+          <li>Needs to share results with students, parents, and administration</li>
+        </ul>
+        <div class="profile-section-title">Pain Points</div>
+        <ul class="mini-list">
+          <li>No dedicated budget for event software</li>
+          <li>Handwritten/whiteboard brackets look outdated to students</li>
+          <li>Needs to project in a gymnasium or classroom</li>
+          <li>Managing results in real-time during the event is stressful</li>
+          <li>Can't justify subscription costs to school administration</li>
+        </ul>
+        <div class="profile-section-title">Best Products</div>
+        <div class="profile-products">
+          <span class="product-tag">Free tier</span>
+          <span class="product-tag">Easy print/export</span>
+          <span class="product-tag">Simple interface</span>
+          <span class="product-tag">No account required to view</span>
+        </div>
+        <div class="comms-note">Simple, educational, empowering. "Run a professional tournament for free in under 10 minutes." Lead with ease and zero cost barrier. Tone: helpful, clear, encouraging.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6: PSYCHOLOGICAL ANGLES
+       ============================================================ -->
+  <section>
+    <div class="section-label">05 — Messaging</div>
+    <h2 class="section-heading">Psychological Angles</h2>
+
+    <div class="angle-list">
+
+      <div class="angle-card">
+        <div class="angle-number">01</div>
+        <div class="angle-content">
+          <div class="angle-title">Professional Credibility / Status</div>
+          <div class="angle-hook">"Your bracket is the face of your event. Make it look like you've done this a hundred times."</div>
+          <div class="angle-desc">When participants walk into your event or tune in to your stream, the first thing they see is your bracket. A polished, animated bracket signals you're serious. A Google Sheet screenshot signals you're winging it.</div>
+          <div class="angle-meta">
+            <span class="angle-meta-label">Drive:</span><span class="segment-tag">Pride in craft</span><span class="segment-tag">Fear of looking amateurish</span>
+            <span class="angle-meta-label" style="margin-left:0.5rem;">Segments:</span><span class="segment-tag">Broadcast Pro</span><span class="segment-tag">League Commissioner</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <div class="angle-number">02</div>
+        <div class="angle-content">
+          <div class="angle-title">Time Savings / Operational Efficiency</div>
+          <div class="angle-hook">"Stop rebuilding your bracket from scratch every single event."</div>
+          <div class="angle-desc">Organizers who run 4+ events per year waste an average of 6–10 hours per event on bracket setup and updates. With saved templates and real-time automation, set up your next tournament in under 20 minutes.</div>
+          <div class="angle-meta">
+            <span class="angle-meta-label">Drive:</span><span class="segment-tag">Time scarcity</span><span class="segment-tag">Desire for operational leverage</span>
+            <span class="angle-meta-label" style="margin-left:0.5rem;">Segments:</span><span class="segment-tag">League Commissioner</span><span class="segment-tag">Warm temperature</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <div class="angle-number">03</div>
+        <div class="angle-content">
+          <div class="angle-title">Live Event Confidence / Reliability</div>
+          <div class="angle-hook">"The one thing you can't afford is a bracket that breaks during your event."</div>
+          <div class="angle-desc">Live results. Real-time updates. Automatic bracket progression. So when a match ends, the bracket updates — without you touching a thing. Focus on running your event, not managing a spreadsheet.</div>
+          <div class="angle-meta">
+            <span class="angle-meta-label">Drive:</span><span class="segment-tag">Risk aversion</span><span class="segment-tag">Fear of public failure</span>
+            <span class="angle-meta-label" style="margin-left:0.5rem;">Segments:</span><span class="segment-tag">Broadcast Pro</span><span class="segment-tag">Hot temperature</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <div class="angle-number">04</div>
+        <div class="angle-content">
+          <div class="angle-title">Community Pride / Participant Experience</div>
+          <div class="angle-hook">"A great bracket makes players feel like they're competing in something real."</div>
+          <div class="angle-desc">When participants see their name in a bracket that looks like the World Championship, they play harder, share it with friends, and come back to your next event. The bracket isn't just an admin tool — it's part of the experience.</div>
+          <div class="angle-meta">
+            <span class="angle-meta-label">Drive:</span><span class="segment-tag">Creating memorable experiences</span><span class="segment-tag">Community investment</span>
+            <span class="angle-meta-label" style="margin-left:0.5rem;">Segments:</span><span class="segment-tag">Community Builder</span><span class="segment-tag">Education Organizer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <div class="angle-number">05</div>
+        <div class="angle-content">
+          <div class="angle-title">First Event / Beginner Confidence</div>
+          <div class="angle-hook">"Never run a tournament before? Set up a professional bracket in 15 minutes."</div>
+          <div class="angle-desc">You don't need to be a tech expert. Choose your format, add your participants, and Bracket Visuals generates the bracket automatically. No spreadsheets. No errors. No stress.</div>
+          <div class="angle-meta">
+            <span class="angle-meta-label">Drive:</span><span class="segment-tag">Imposter syndrome</span><span class="segment-tag">Fear of complexity</span>
+            <span class="angle-meta-label" style="margin-left:0.5rem;">Segments:</span><span class="segment-tag">Corporate Coordinator</span><span class="segment-tag">Education Organizer</span><span class="segment-tag">Cold temperature</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <div class="angle-number">06</div>
+        <div class="angle-content">
+          <div class="angle-title">Brand / Sponsor Value</div>
+          <div class="angle-hook">"Your sponsors paid to be seen. Make sure the bracket shows them off."</div>
+          <div class="angle-desc">White-label brackets with your league logo, sponsor logos, and brand colors — displayed prominently on stream and on-site. Give sponsors the visibility they expect and make your event look fully branded.</div>
+          <div class="angle-meta">
+            <span class="angle-meta-label">Drive:</span><span class="segment-tag">Accountability to sponsors</span><span class="segment-tag">Desire to deliver ROI on partnerships</span>
+            <span class="angle-meta-label" style="margin-left:0.5rem;">Segments:</span><span class="segment-tag">Broadcast Pro</span><span class="segment-tag">League Commissioner (with sponsors)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7: SEO KEYWORDS
+       ============================================================ -->
+  <section>
+    <div class="section-label">06 — SEO</div>
+    <h2 class="section-heading">SEO Keywords</h2>
+    <p style="font-size:0.825rem;color:var(--color-text-dim);margin-bottom:1.5rem;line-height:1.5;">Keyword data represents industry-standard estimates for the bracket/tournament management niche. Verify live search volume and KD scores via DataForSEO once API keys are configured.</p>
+
+    <!-- Primary -->
+    <div class="keyword-group">
+      <div class="keyword-group-title">Primary Keywords — Top 5</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Keyword</th>
+              <th>Est. Monthly Volume</th>
+              <th>Est. KD</th>
+              <th>Intent</th>
+              <th>Est. CPC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>tournament bracket maker</td><td class="mono">12,000–18,000</td><td class="kd-high">45–55</td><td><span class="intent-badge intent-transactional">Transactional</span></td><td class="mono">$2.50–$4.00</td></tr>
+            <tr><td>bracket generator</td><td class="mono">8,000–14,000</td><td class="kd-high">50–60</td><td><span class="intent-badge intent-transactional">Transactional</span></td><td class="mono">$2.00–$3.50</td></tr>
+            <tr><td>tournament bracket software</td><td class="mono">2,500–4,000</td><td class="kd-mid">40–52</td><td><span class="intent-badge intent-commercial">Commercial</span></td><td class="mono">$4.00–$7.00</td></tr>
+            <tr><td>free bracket maker</td><td class="mono">5,000–9,000</td><td class="kd-mid">35–45</td><td><span class="intent-badge intent-transactional">Transactional</span></td><td class="mono">$1.50–$3.00</td></tr>
+            <tr><td>esports tournament bracket</td><td class="mono">1,500–3,000</td><td class="kd-mid">35–50</td><td><span class="intent-badge intent-commercial">Commercial</span></td><td class="mono">$3.00–$6.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Secondary -->
+    <div class="keyword-group">
+      <div class="keyword-group-title">Secondary Keywords — Next 15</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Keyword</th>
+              <th>Est. Volume</th>
+              <th>Est. KD</th>
+              <th>Intent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>double elimination bracket generator</td><td class="mono">3,000–5,000</td><td class="kd-mid">35–45</td><td><span class="intent-badge intent-transactional">Transactional</span></td></tr>
+            <tr><td>single elimination bracket maker</td><td class="mono">2,000–4,000</td><td class="kd-mid">38–48</td><td><span class="intent-badge intent-transactional">Transactional</span></td></tr>
+            <tr><td>round robin tournament generator</td><td class="mono">2,500–4,500</td><td class="kd-mid">38–48</td><td><span class="intent-badge intent-transactional">Transactional</span></td></tr>
+            <tr><td>online tournament bracket</td><td class="mono">2,000–3,500</td><td class="kd-mid">42–52</td><td><span class="intent-badge intent-transactional">Transactional</span></td></tr>
+            <tr><td>custom tournament bracket</td><td class="mono">1,500–3,000</td><td class="kd-low">30–42</td><td><span class="intent-badge intent-commercial">Commercial</span></td></tr>
+            <tr><td>tournament bracket creator</td><td class="mono">1,200–2,500</td><td class="kd-mid">35–48</td><td><span class="intent-badge intent-transactional">Transactional</span></td></tr>
+            <tr><td>bracket visualization</td><td class="mono">400–900</td><td class="kd-low">20–30</td><td><span class="intent-badge intent-informational">Informational</span></td></tr>
+            <tr><td>esports bracket software</td><td class="mono">800–1,800</td><td class="kd-low">30–42</td><td><span class="intent-badge intent-commercial">Commercial</span></td></tr>
+            <tr><td>live tournament bracket</td><td class="mono">600–1,500</td><td class="kd-low">25–38</td><td><span class="intent-badge intent-commercial">Commercial</span></td></tr>
+            <tr><td>tournament management software</td><td class="mono">1,500–3,000</td><td class="kd-high">45–58</td><td><span class="intent-badge intent-commercial">Commercial</span></td></tr>
+            <tr><td>editable bracket template</td><td class="mono">1,000–2,500</td><td class="kd-low">25–38</td><td><span class="intent-badge intent-transactional">Transactional</span></td></tr>
+            <tr><td>printable tournament bracket</td><td class="mono">4,000–8,000</td><td class="kd-low">28–40</td><td><span class="intent-badge intent-transactional">Transactional</span></td></tr>
+            <tr><td>gaming tournament organizer tool</td><td class="mono">400–900</td><td class="kd-low">22–35</td><td><span class="intent-badge intent-commercial">Commercial</span></td></tr>
+            <tr><td>office tournament bracket</td><td class="mono">800–2,000</td><td class="kd-low">20–32</td><td><span class="intent-badge intent-transactional">Transactional</span></td></tr>
+            <tr><td>bracket maker with logo</td><td class="mono">300–700</td><td class="kd-low">18–30</td><td><span class="intent-badge intent-commercial">Commercial</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Achievable Wins -->
+    <div class="keyword-group">
+      <div class="keyword-group-title">Achievable Wins — KD &lt; 40, Vol &gt; 100</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Keyword</th>
+              <th>Est. Volume</th>
+              <th>Est. KD</th>
+              <th>Why It's Winnable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>bracket maker with logo</td><td class="mono">300–700</td><td class="kd-low">18–30</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Very specific — differentiator keyword</td></tr>
+            <tr><td>custom branded tournament bracket</td><td class="mono">200–500</td><td class="kd-low">15–25</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Low competition, high buying intent</td></tr>
+            <tr><td>OBS bracket overlay tournament</td><td class="mono">200–500</td><td class="kd-low">15–25</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Niche esports use case, minimal competition</td></tr>
+            <tr><td>streaming tournament bracket overlay</td><td class="mono">200–500</td><td class="kd-low">15–25</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Underserved keyword in esports production</td></tr>
+            <tr><td>tournament bracket for discord server</td><td class="mono">400–900</td><td class="kd-low">18–28</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Community organizer use case, growing niche</td></tr>
+            <tr><td>animated bracket generator</td><td class="mono">150–400</td><td class="kd-low">12–20</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Highly specific, low competition</td></tr>
+            <tr><td>embed tournament bracket website</td><td class="mono">200–500</td><td class="kd-low">15–25</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Technical use case, B2B intent</td></tr>
+            <tr><td>white label bracket software</td><td class="mono">200–500</td><td class="kd-low">15–25</td><td style="font-size:0.8rem;color:var(--color-text-muted);">High commercial intent, low volume but high CPC</td></tr>
+            <tr><td>automated bracket progression</td><td class="mono">150–400</td><td class="kd-low">12–22</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Feature keyword, very low competition</td></tr>
+            <tr><td>office tournament bracket</td><td class="mono">800–2,000</td><td class="kd-low">20–32</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Seasonal spikes (March Madness), accessible</td></tr>
+            <tr><td>school tournament bracket free</td><td class="mono">500–1,200</td><td class="kd-low">18–28</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Education segment, low competition</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Intent Breakdown -->
+    <div class="section-divider"></div>
+    <div class="phrases-heading">Intent Breakdown</div>
+    <div class="intent-breakdown">
+      <div class="intent-stat">
+        <span class="intent-stat-pct">45%</span>
+        <span class="intent-stat-label">Transactional</span>
+      </div>
+      <div class="intent-stat">
+        <span class="intent-stat-pct">35%</span>
+        <span class="intent-stat-label">Commercial</span>
+      </div>
+      <div class="intent-stat">
+        <span class="intent-stat-pct">15%</span>
+        <span class="intent-stat-label">Informational</span>
+      </div>
+      <div class="intent-stat">
+        <span class="intent-stat-pct">5%</span>
+        <span class="intent-stat-label">Navigational</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 8: COMPETITIVE LANDSCAPE
+       ============================================================ -->
+  <section>
+    <div class="section-label">07 — Competition</div>
+    <h2 class="section-heading">Competitive Landscape</h2>
+    <p style="font-size:0.825rem;color:var(--color-text-dim);margin-bottom:1.25rem;line-height:1.5;">Traffic and keyword data below are industry estimates. Confirm with DataForSEO once API keys are configured.</p>
+
+    <div class="competitor-table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Competitor</th>
+            <th>Est. Monthly Organic</th>
+            <th>Est. Keywords</th>
+            <th>Top Keyword</th>
+            <th>Market Position</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bracket HQ</td><td class="mono">80,000–150,000</td><td class="mono">500–900</td><td style="font-size:0.8rem;">tournament bracket</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Dominant free tool, simple, widely indexed</td></tr>
+          <tr><td>Challonge</td><td class="mono">200,000–400,000</td><td class="mono">1,500–3,000</td><td style="font-size:0.8rem;">bracket generator</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Established esports standard, community-focused</td></tr>
+          <tr><td>Toornament</td><td class="mono">60,000–120,000</td><td class="mono">400–800</td><td style="font-size:0.8rem;">esports tournament software</td><td style="font-size:0.8rem;color:var(--color-text-muted);">European market leader, feature-rich, professional</td></tr>
+          <tr><td>Start.gg</td><td class="mono">500,000–1,000,000</td><td class="mono">3,000+</td><td style="font-size:0.8rem;">tournament bracket</td><td style="font-size:0.8rem;color:var(--color-text-muted);">FGC/esports dominant; full event management suite</td></tr>
+          <tr><td>Battlefy</td><td class="mono">40,000–80,000</td><td class="mono">300–600</td><td style="font-size:0.8rem;">esports tournament</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Esports-focused, organizer-facing</td></tr>
+          <tr class="bv-row"><td>Bracket Visuals</td><td class="mono">3,000–10,000</td><td class="mono">50–200</td><td style="font-size:0.8rem;">bracket visuals</td><td style="font-size:0.8rem;color:var(--color-text-muted);">Niche — visual quality differentiation, early stage</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="phrases-heading" style="margin-bottom:0.75rem;">Positioning Gaps — Opportunities</div>
+
+    <div class="gap-cards">
+      <div class="gap-card">
+        <div class="gap-card-title">Streaming / Broadcast-Specific Positioning</div>
+        <p>None of the major competitors have built a strong SEO presence around OBS integrations, streaming overlay use cases, or Twitch/YouTube live tournament production. Growing niche with low competition keywords.</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-card-title">White-Label / Branded Bracket for Leagues</div>
+        <p>Challonge and Battlefy are community-first tools, not brand-first. Minimal competition targeting "white label bracket software," "custom branded tournament bracket," or "sponsor logo bracket."</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-card-title">Animated / Visual-First Brackets</div>
+        <p>The entire category is dominated by functional (utility-first) tools. No competitor has staked out "visual quality" or "animation" as brand positioning — Bracket Visuals has a natural opportunity to own this.</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-card-title">Corporate / Office Tournament Use Case</div>
+        <p>The March Madness office pool use case is underserved by esports-focused tools. Content targeting "office tournament bracket" and HR/employee engagement angles has light competition.</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-card-title">Education Market</div>
+        <p>No major competitor has invested in education-specific content or features. Keywords like "school tournament bracket" and "student tournament organizer" are achievable with relatively low KD.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 9: MARKET OPPORTUNITY
+       ============================================================ -->
+  <section>
+    <div class="section-label">08 — Opportunity</div>
+    <h2 class="section-heading">Market Opportunity</h2>
+
+    <div class="opportunity-callout">
+      <span class="tam-number">~70,000–135,000</span>
+      <span class="tam-label">Total Addressable Market — Est. Monthly Searches</span>
+    </div>
+
+    <div class="opportunity-grid">
+      <div class="opp-stat">
+        <span class="opp-stat-value">~2–7%</span>
+        <span class="opp-stat-label">Bracket Visuals' estimated current share of available monthly searches</span>
+      </div>
+      <div class="opp-stat">
+        <span class="opp-stat-value">93–98%</span>
+        <span class="opp-stat-label">Relevant monthly searches that do not currently find Bracket Visuals</span>
+      </div>
+      <div class="opp-stat">
+        <span class="opp-stat-value">3K–10K</span>
+        <span class="opp-stat-label">Estimated monthly organic visits currently</span>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="keyword-timeline">
+      <div class="timeline-block">
+        <div class="timeline-label">Immediate Wins &lt; 6 months</div>
+        <ul class="timeline-items">
+          <li>bracket maker with logo — KD 18–30</li>
+          <li>custom branded tournament bracket — KD 15–25</li>
+          <li>OBS bracket overlay tournament — KD 15–25</li>
+          <li>animated bracket generator — KD 12–20</li>
+          <li>office tournament bracket — KD 20–32</li>
+        </ul>
+      </div>
+      <div class="timeline-block">
+        <div class="timeline-label">Medium-Term Targets 6–18 months</div>
+        <ul class="timeline-items">
+          <li>tournament bracket software — KD 40–52</li>
+          <li>esports tournament bracket — KD 35–50</li>
+          <li>live tournament bracket — KD 25–38</li>
+          <li>custom tournament bracket — KD 30–42</li>
+        </ul>
+      </div>
+      <div class="timeline-block">
+        <div class="timeline-label">Long-Term Authority 18+ months</div>
+        <ul class="timeline-items">
+          <li>bracket generator — KD 50–60, 8K–14K/mo</li>
+          <li>tournament bracket maker — KD 45–55, 12K–18K/mo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="growth-signals">
+      <div class="growth-signals-title">Market Growth Signals</div>
+      <ul class="signal-list">
+        <li>Esports industry growing at ~15% CAGR through 2028</li>
+        <li>Corporate team building market expanding post-pandemic</li>
+        <li>Discord gaming communities driving grassroots tournament demand</li>
+        <li>Streaming and content creation economy creating new demand for broadcast-quality tools</li>
+        <li>Seasonal spikes: March Madness (Q1), gaming convention season (Q2–Q3), school year cycles (Q4/Q1)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 10: VISUAL IDENTITY
+       ============================================================ -->
+  <section>
+    <div class="section-label">09 — Design</div>
+    <h2 class="section-heading">Visual Identity</h2>
+    <p style="font-size:0.825rem;color:var(--color-text-dim);margin-bottom:1.25rem;line-height:1.5;">Inferred from website URL structure, naming conventions, and industry positioning. Confirmed via Design Strategy Agent output (design.md).</p>
+
+    <div class="phrases-heading">Brand Color Palette</div>
+    <div class="swatches-row">
+      <div class="swatch-item">
+        <div class="swatch-circle" style="background:#0A0E1A; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Page Background</span>
+          <span class="swatch-hex">#0A0E1A</span>
+          <span class="swatch-role">Very dark navy</span>
+        </div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-circle" style="background:#00CFFF; box-shadow: 0 0 12px rgba(0,207,255,0.5);"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Primary — Electric Cyan</span>
+          <span class="swatch-hex">#00CFFF</span>
+          <span class="swatch-role">CTAs, links, active states</span>
+        </div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-circle" style="background:#6366F1; box-shadow: 0 0 10px rgba(99,102,241,0.4);"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Secondary — Indigo Purple</span>
+          <span class="swatch-hex">#6366F1</span>
+          <span class="swatch-role">Gradients, hover states, glow orb</span>
+        </div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-circle" style="background:#F1F5F9;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Text Primary</span>
+          <span class="swatch-hex">#F1F5F9</span>
+          <span class="swatch-role">Headlines, body copy</span>
+        </div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-circle" style="background:#22C55E; box-shadow: 0 0 8px rgba(34,197,94,0.4);"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Hot — Emerald Green</span>
+          <span class="swatch-hex">#22C55E</span>
+          <span class="swatch-role">Hot temperature indicator</span>
+        </div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-circle" style="background:#F59E0B; box-shadow: 0 0 8px rgba(245,158,11,0.4);"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Warm — Amber</span>
+          <span class="swatch-hex">#F59E0B</span>
+          <span class="swatch-role">Warm temperature indicator</span>
+        </div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-circle" style="background:#60A5FA; box-shadow: 0 0 8px rgba(96,165,250,0.4);"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Cold — Slate Blue</span>
+          <span class="swatch-hex">#60A5FA</span>
+          <span class="swatch-role">Cold temperature indicator</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="phrases-heading">Typography System</div>
+    <div class="font-stack-grid">
+      <div class="font-card">
+        <div class="font-role">Heading Font</div>
+        <div class="font-name heading-font">Space Grotesk</div>
+        <div class="font-sample heading-font">Competitive. Precise. Forward.</div>
+        <p style="font-size:0.75rem;color:var(--color-text-dim);margin-top:0.5rem;line-height:1.4;">Geometric sans-serif. Tech-forward without being cold. Used by Vercel, Railway, several esports organizations. Weights: 400, 500, 600, 700, 800.</p>
+      </div>
+      <div class="font-card">
+        <div class="font-role">Body Font</div>
+        <div class="font-name body-font">Inter</div>
+        <div class="font-sample body-font">Industry standard for SaaS readability. Pixel-perfect at all body sizes, excellent on dark backgrounds.</div>
+        <p style="font-size:0.75rem;color:var(--color-text-dim);margin-top:0.5rem;line-height:1.4;">Weights: 400, 500, 600.</p>
+      </div>
+      <div class="font-card">
+        <div class="font-role">Monospace / Score Font</div>
+        <div class="font-name mono-font">JetBrains Mono</div>
+        <div class="font-sample mono-font">82% match · 3.4K/mo · KD: 24</div>
+        <p style="font-size:0.75rem;color:var(--color-text-dim);margin-top:0.5rem;line-height:1.4;">Tabular numbers for score displays, bracket statistics, countdown elements. Competitive/tournament feel to numerical data. Weights: 400, 600.</p>
+      </div>
+    </div>
+
+    <div class="design-mode-badge">design_mode: glass &nbsp;·&nbsp; detected_from: inferred &nbsp;·&nbsp; archetype: diagnostic</div>
+  </section>
+
+</div>
+
+</body>
+</html>

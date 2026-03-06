@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Sequences Preview — Bracket Visuals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0A0E1A;color:#F1F5F9;font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 20% 30%,rgba(0,207,255,0.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(99,102,241,0.06) 0%,transparent 50%)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+  a{color:#00CFFF;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:900px;margin:0 auto;padding:48px 24px}
+  .header{text-align:center;margin-bottom:56px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .header .eyebrow{display:inline-block;padding:4px 12px;background:rgba(0,207,255,0.1);color:#00CFFF;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;border-radius:6px;border:1px solid rgba(0,207,255,0.2);margin-bottom:16px}
+  .header h1{font-size:2.25rem;font-weight:700;color:#F1F5F9;letter-spacing:-0.02em;margin-bottom:12px}
+  .header p{font-size:1rem;color:#94A3B8;max-width:600px;margin:0 auto}
+  .stats-bar{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+  .stat{text-align:center}
+  .stat-number{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:600;color:#00CFFF;display:block}
+  .stat-label{font-size:12px;color:#64748B;text-transform:uppercase;letter-spacing:0.08em}
+  .sequence-section{margin-bottom:48px}
+  .sequence-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding:16px 20px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px}
+  .sequence-badge{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap}
+  .badge-welcome{background:rgba(99,102,241,0.15);color:#818CF8;border:1px solid rgba(99,102,241,0.3)}
+  .badge-cold{background:rgba(96,165,250,0.15);color:#60A5FA;border:1px solid rgba(96,165,250,0.3)}
+  .badge-warm{background:rgba(245,158,11,0.15);color:#F59E0B;border:1px solid rgba(245,158,11,0.3)}
+  .badge-hot{background:rgba(34,197,94,0.15);color:#22C55E;border:1px solid rgba(34,197,94,0.3)}
+  .badge-reengage{background:rgba(0,207,255,0.15);color:#00CFFF;border:1px solid rgba(0,207,255,0.3)}
+  .sequence-title{font-family:'Space Grotesk',sans-serif;font-size:1.125rem;font-weight:600;color:#F1F5F9}
+  .sequence-meta{font-size:13px;color:#64748B;margin-left:auto}
+  .email-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:12px;margin-bottom:16px;overflow:hidden}
+  .email-header{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:16px;flex-wrap:wrap;cursor:pointer;user-select:none}
+  .email-header:hover{background:rgba(255,255,255,0.02)}
+  .email-id{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#00CFFF;background:rgba(0,207,255,0.08);padding:3px 8px;border-radius:4px;white-space:nowrap}
+  .email-subject{font-size:14px;font-weight:500;color:#F1F5F9;flex:1;min-width:200px}
+  .email-day{font-size:12px;color:#64748B;white-space:nowrap}
+  .email-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+  .tag-profile{background:rgba(99,102,241,0.12);color:#818CF8}
+  .tag-callback{background:rgba(0,207,255,0.12);color:#00CFFF}
+  .email-body{padding:20px;display:none}
+  .email-body.open{display:block}
+  .email-body pre{font-family:'Inter',sans-serif;font-size:14px;color:#94A3B8;white-space:pre-wrap;word-wrap:break-word;line-height:1.8;border-left:2px solid rgba(255,255,255,0.06);padding-left:16px}
+  .toggle-icon{color:#64748B;font-size:12px;transition:transform 0.2s;white-space:nowrap}
+  .email-header.active .toggle-icon{transform:rotate(180deg)}
+  .back-link{display:inline-flex;align-items:center;gap:8px;color:#64748B;font-size:14px;margin-bottom:32px;transition:color 0.2s}
+  .back-link:hover{color:#00CFFF;text-decoration:none}
+  @media(max-width:640px){.header h1{font-size:1.75rem}.stats-bar{gap:24px}.sequence-meta{display:none}.email-subject{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">&#8592; Back to Preview Index</a>
+
+  <div class="header">
+    <div class="eyebrow">Email Sequences Preview</div>
+    <h1>26 Emails. 5 Sequences. Built for Tournament Organizers.</h1>
+    <p>Full preview of all email sequences for the Bracket Visuals quiz funnel. Click any email to expand the body copy.</p>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-number">26</span><span class="stat-label">Total Emails</span></div>
+    <div class="stat"><span class="stat-number">5</span><span class="stat-label">Sequences</span></div>
+    <div class="stat"><span class="stat-number">10</span><span class="stat-label">Profile Blocks</span></div>
+    <div class="stat"><span class="stat-number">7</span><span class="stat-label">Answer Callbacks</span></div>
+    <div class="stat"><span class="stat-number">3</span><span class="stat-label">Temp Segments</span></div>
+  </div>
+
+  <!-- SEQUENCE 1: WELCOME -->
+  <div class="sequence-section">
+    <div class="sequence-header">
+      <span class="sequence-badge badge-welcome">Welcome</span>
+      <span class="sequence-title">Welcome Sequence — All Leads</span>
+      <span class="sequence-meta">3 emails &bull; Days 0, 2, 5</span>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">WELCOME-01</span>
+        <span class="email-subject">Your tournament organizer profile is here, {{first_name}}</span>
+        <span class="email-day">Day 0</span>
+        <div class="email-tags"><span class="tag tag-profile">{{profile_block}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: Your tournament organizer profile is here, {{first_name}}
+
+Hey {{first_name}},
+
+You just took the Bracket Visuals quiz. Here is what we found.
+
+You are: {{profile_name}}
+
+That is not a label we assigned randomly. It is a pattern we see consistently across thousands of tournament organizers. Your answers matched a specific setup, a specific set of challenges, and a specific set of features that will actually move the needle for you.
+
+Here is your profile in one sentence:
+
+{{profile_block}}
+
+Keep that framing in mind as you build your next event. It tells you where to focus.
+
+One thing most organizers in your category miss: You are probably optimizing for the wrong bottleneck. Most tournament organizers think the problem is the bracket tool they are using. In most cases, the problem is the workflow around the tool. Better software solves both at once, but only if you know which features to use.
+
+Over the next few days, we will send you the specific tips, use cases, and resources that apply directly to your organizer type.
+
+The Bracket Visuals Team
+https://www.bracketvisuals.com/en</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">WELCOME-02</span>
+        <span class="email-subject">The #1 thing holding your tournaments back (and how to fix it)</span>
+        <span class="email-day">Day 2</span>
+        <div class="email-tags"><span class="tag tag-profile">{{profile_block}}</span><span class="tag tag-callback">{{answer_callback_1}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: The #1 thing holding your tournaments back (and how to fix it)
+
+Hey {{first_name}},
+
+When we look at tournament organizers in your category, there is one obstacle that comes up more than anything else.
+
+{{answer_callback_1}}
+
+That context shapes almost everything about how your events run. And it comes with a specific friction point that most organizers in your situation describe the same way: the setup takes longer than the event itself.
+
+Here is a quick win you can apply before your next tournament:
+
+{{profile_block}}
+
+This is not about switching tools overnight. It is about identifying the one step in your current workflow that is costing you the most time and fixing it first.
+
+If you are not sure where to start, reply to this email with the word "setup" and we will point you to the right starting place for your profile type.
+
+The Bracket Visuals Team
+https://www.bracketvisuals.com/en</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">WELCOME-03</span>
+        <span class="email-subject">How tournament organizers like you are running faster events</span>
+        <span class="email-day">Day 5</span>
+        <div class="email-tags"></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: How tournament organizers like you are running faster events
+
+Hey {{first_name}},
+
+Let's talk about what changes when your bracket setup actually works.
+
+Organizers who move from manual or free-tier tools to a purpose-built platform consistently report the same thing: the first event on the new system feels almost too easy. Setup that used to take a weekend afternoon takes 20 minutes. Live result updates that used to require a dedicated admin happen automatically. Participants notice the difference before the first match.
+
+That is not a marketing claim. It is the operational reality of having the right infrastructure for the job.
+
+Here is what the upgrade path looks like for most organizers at your stage:
+
+1. Start with the free plan and run one event end-to-end on Bracket Visuals
+2. Notice which features you immediately wish you had (usually: live updates, custom branding, or embed)
+3. Upgrade to unlock exactly those features for your next event
+
+Most organizers who go through that sequence never go back.
+
+You can start the process here: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEQUENCE 2: COLD -->
+  <div class="sequence-section">
+    <div class="sequence-header">
+      <span class="sequence-badge badge-cold">Cold Nurture</span>
+      <span class="sequence-title">Cold Nurture Sequence — Score 0-49</span>
+      <span class="sequence-meta">7 emails &bull; Days 1-23</span>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">COLD-01</span>
+        <span class="email-subject">A quick thought about your tournament setup</span>
+        <span class="email-day">Day 1</span>
+        <div class="email-tags"><span class="tag tag-callback">{{answer_callback_1}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: A quick thought about your tournament setup
+
+Hey {{first_name}},
+
+You mentioned something in your quiz answers that stuck with us.
+
+{{answer_callback_1}}
+
+That context matters. It changes what "professional tournament management" actually means for you compared to someone running weekly esports streams or managing a 50-team league.
+
+Here is what we know about tournament organizers at your stage:
+
+The biggest risk is not technical complexity. It is starting with a tool that fits your current setup but has no room to grow. Free bracket generators work fine for one event. They become painful when you run your third, or when your community grows, or when someone asks you to share a live link.
+
+The question is not "what do I need right now." It is "what will I wish I had set up from the start."
+
+For most organizers in your position, that answer is: a shareable bracket link, mobile-friendly participant views, and the ability to update scores from a phone.
+
+All of that is available in Bracket Visuals starting on the free plan.
+
+Worth a look: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">COLD-02</span>
+        <span class="email-subject">The three bracket formats every organizer should know</span>
+        <span class="email-day">Day 3</span>
+        <div class="email-tags"></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: The three bracket formats every organizer should know
+
+Hey {{first_name}},
+
+One of the first decisions you will make when setting up a tournament is the format. Most people default to single elimination because they have seen it on TV. That is usually the right call. But knowing your options changes what you can design.
+
+Single Elimination: One loss and you are out. Fast, high stakes, easy to follow. Best for short events and large participant pools.
+
+Double Elimination: Two losses required for elimination. Winners and losers brackets run in parallel. Best for competitive events where one bad match should not end your run.
+
+Round Robin: Every team plays every other team. Full schedule, auto-generated standings. Best for league seasons and group stages.
+
+Swiss System: Players are paired by current standing. No eliminations until the final rounds. Best for large pools where everyone should play multiple matches.
+
+Bracket Visuals supports all four formats. You can chain them together for a full season format.
+
+Start exploring: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">COLD-03</span>
+        <span class="email-subject">The 3 myths that keep new tournament organizers stuck</span>
+        <span class="email-day">Day 5</span>
+        <div class="email-tags"></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: The 3 myths that keep new tournament organizers stuck
+
+Hey {{first_name}},
+
+Let's clear up three things that trip up organizers who are just getting started.
+
+Myth 1: You need technical skills to run a good tournament. You do not. Modern bracket tools handle seeding, scheduling, and automatic advancement. The only thing you need to do is enter scores.
+
+Myth 2: Professional tournament software is expensive. Most organizers who start with the free plan discover it handles their first several events completely. The upgrade triggers are specific and optional for many event types.
+
+Myth 3: Your participants will struggle with a new tool. Participants do not use the tool. They view a link. A shared bracket link is just a webpage. No accounts, no downloads, no setup on their end.
+
+Worth testing on your next event: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">COLD-04</span>
+        <span class="email-subject">The hidden cost of running tournaments manually</span>
+        <span class="email-day">Day 8</span>
+        <div class="email-tags"><span class="tag tag-profile">{{profile_block}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: The hidden cost of running tournaments manually
+
+Hey {{first_name}},
+
+There is a cost to manual tournament management that most organizers never add up.
+
+Time per setup. Time per result update. Time answering participant messages. Time fixing bracket errors. Time rebuilding everything from scratch for the next event.
+
+For most organizers running 3 to 5 events per year, that adds up to 20 to 40 hours annually spent on bracket administration alone.
+
+{{profile_block}}
+
+That time does not go away on its own. It gets freed up by having the right system: automated seeding, live score entry that updates the bracket instantly, saved templates that make each new event a five-minute setup.
+
+A purpose-built bracket tool is not a luxury for serious organizers. It is the difference between event management that scales and event management that burns you out.
+
+The Bracket Visuals Team
+https://www.bracketvisuals.com/en</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">COLD-05</span>
+        <span class="email-subject">How one organizer turned a chaotic first event into a consistent operation</span>
+        <span class="email-day">Day 12</span>
+        <div class="email-tags"><span class="tag tag-profile">{{profile_block}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: How one organizer turned a chaotic first event into a consistent operation
+
+Hey {{first_name}},
+
+Here is a scenario that will sound familiar.
+
+An organizer runs their first tournament using a free tool or a Google Sheet. The event happens. It is rough around the edges. Participants are confused. The organizer vows to do better next time.
+
+Next time arrives. They do the same thing again because switching tools feels like a project.
+
+The pattern repeats until one event is embarrassing enough to force the change.
+
+{{profile_block}}
+
+The organizers who break out of that cycle share one trait: they treat their first proper bracket platform as an infrastructure investment, not an expense. Once the template is set up and the participant import flow is figured out, every event after that is a fraction of the work.
+
+That first setup is the only hard part. Everything after it runs on autopilot.
+
+You can set up your first tournament on Bracket Visuals here: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">COLD-06</span>
+        <span class="email-subject">What changes when you solve the bracket problem</span>
+        <span class="email-day">Day 17</span>
+        <div class="email-tags"><span class="tag tag-profile">{{profile_block}}</span><span class="tag tag-callback">{{answer_callback_2}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: What changes when you solve the bracket problem
+
+Hey {{first_name}},
+
+Let's talk about the version of your tournament operation that is actually working.
+
+In that version, setup takes 20 minutes. Participants follow the bracket live from their phones. Results update the moment a match ends. Your branding is consistent across every event. You are not spending event day managing a spreadsheet.
+
+{{answer_callback_2}}
+
+That feature is a meaningful part of what makes the difference. It changes the participant experience, reduces your day-of workload, and makes your event look like it was produced professionally.
+
+{{profile_block}}
+
+The gap between your current setup and that version is smaller than it looks. For most organizers, it is one properly configured tool and one event to prove the system.
+
+Start here: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">COLD-07</span>
+        <span class="email-subject">Still thinking about your bracket setup?</span>
+        <span class="email-day">Day 23</span>
+        <div class="email-tags"></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: Still thinking about your bracket setup?
+
+Hey {{first_name}},
+
+It has been a few weeks since you took the quiz.
+
+If you are still thinking about upgrading your tournament setup, here is the simplest version of the case:
+
+Every event you run with a manual or free tool is practice. It works. But it does not compound. You rebuild the bracket from scratch. The next event starts at zero.
+
+Every event you run on a proper platform is infrastructure. Your template is saved. Your branding is set. The next event starts where the last one finished.
+
+That is the compounding effect of getting the system right once.
+
+If you are ready: https://www.bracketvisuals.com/en
+
+If not yet, no problem. We will be here when the next event comes around.
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEQUENCE 3: WARM -->
+  <div class="sequence-section">
+    <div class="sequence-header">
+      <span class="sequence-badge badge-warm">Warm Activation</span>
+      <span class="sequence-title">Warm Activation Sequence — Score 50-79</span>
+      <span class="sequence-meta">6 emails &bull; Days 1-15</span>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">WARM-01</span>
+        <span class="email-subject">Based on your quiz answers, here's what we noticed</span>
+        <span class="email-day">Day 1</span>
+        <div class="email-tags"><span class="tag tag-callback">{{answer_callback_1}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: Based on your quiz answers, here's what we noticed
+
+Hey {{first_name}},
+
+Your quiz results put you in the Warm category. That means you are already running tournaments with some regularity. You know the process. You have felt the friction.
+
+{{answer_callback_1}}
+
+That particular context is where we see the most common upgrade triggers. Organizers in that situation often know exactly what they want their bracket setup to do. They just have not found a tool that does all of it without requiring workarounds.
+
+The feature gaps organizers like you describe most often: reusable templates, live embeds, and the ability to update scores from a mobile device without needing a laptop at the venue.
+
+All three are available on Bracket Visuals starting at the Pro tier.
+
+Over the next few days, we will walk through each of them.
+
+The Bracket Visuals Team
+https://www.bracketvisuals.com/en</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">WARM-02</span>
+        <span class="email-subject">How a repeat organizer cut their setup time by 80%</span>
+        <span class="email-day">Day 3</span>
+        <div class="email-tags"><span class="tag tag-profile">{{profile_block}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: How a repeat organizer cut their setup time by 80%
+
+Hey {{first_name}},
+
+Here is a real scenario: an organizer running 6 league events per year. Each setup takes 4 hours.
+
+After setting up their first Bracket Visuals template, setup time dropped to 25 minutes. The template retains the logo, colors, format, and seeding configuration. The only variable each season is the participant list, imported via CSV.
+
+{{profile_block}}
+
+The principle is the same regardless of your event type: the first setup is the only hard part. Every event after that runs on the system you built once.
+
+Want to see how the template system works? https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">WARM-03</span>
+        <span class="email-subject">"I'm happy enough with what I use" — let's talk about that</span>
+        <span class="email-day">Day 5</span>
+        <div class="email-tags"><span class="tag tag-profile">{{profile_block}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: "I'm happy enough with what I use" — let's talk about that
+
+Hey {{first_name}},
+
+The most common reason organizers in your category do not upgrade is not cost. It is inertia.
+
+"It works well enough." "I know how it works." "I do not want to learn something new."
+
+All of that is fair. But the tool you are using was built for convenience, not for your use case. It handles the basics. It was not designed around the workflow of someone who runs events consistently.
+
+{{profile_block}}
+
+The comparison that tends to move the needle is not features vs. features. It is total time cost per event across the full year. Add up the hours. Then ask what that time is worth.
+
+Most organizers who run that calculation upgrade. Not because they have to. Because they should have done it sooner.
+
+Start with a free trial: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">WARM-04</span>
+        <span class="email-subject">What other tournament organizers are saying</span>
+        <span class="email-day">Day 8</span>
+        <div class="email-tags"></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: What other tournament organizers are saying
+
+Hey {{first_name}},
+
+A quick roundup of what organizers across different event types have said after moving to Bracket Visuals:
+
+On live updates: "I used to have a dedicated person just refreshing the bracket. Now it happens automatically. That person gets to actually watch the event."
+
+On templates: "The first setup was about an hour. Every event since then has been about 15 minutes. I have done it eight times. The return on that first hour has been enormous."
+
+On participant experience: "Players used to ask me for the bracket link before every single round. Now I share it once at the start and they check it themselves. The questions stopped."
+
+On brand presentation: "Before Bracket Visuals, every event looked different because I was rebuilding everything manually. Now they all look like they came from the same organization."
+
+If those outcomes matter to you, here is where to start: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">WARM-05</span>
+        <span class="email-subject">The features that matter most for your setup</span>
+        <span class="email-day">Day 11</span>
+        <div class="email-tags"><span class="tag tag-callback">{{answer_callback_2}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: The features that matter most for your setup
+
+Hey {{first_name}},
+
+Based on your quiz answers, one of your top feature priorities was clear:
+
+{{answer_callback_2}}
+
+That specific feature is something most free or entry-level bracket tools handle poorly or not at all. It is also one of the features with the most visible impact on your event experience.
+
+If you are starting from the free plan, test the core setup flow and get comfortable with the dashboard. If you want access to the feature from your quiz answers, that is available starting at the Pro tier, and it is the feature most organizers in your category cite as their main upgrade trigger.
+
+You can explore the full feature breakdown here: https://www.bracketvisuals.com/en
+
+We are pointing you at the feature you already told us you need.
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">WARM-06</span>
+        <span class="email-subject">Before and after: what changes when you upgrade your bracket setup</span>
+        <span class="email-day">Day 15</span>
+        <div class="email-tags"><span class="tag tag-profile">{{profile_block}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: Before and after: what changes when you upgrade your bracket setup
+
+Hey {{first_name}},
+
+A direct comparison.
+
+Before: Setup takes 2 to 4 hours per event. Bracket rebuilt from scratch each time. Results require a dedicated person at a laptop. Participants ask you for updates constantly. The event looks like it was assembled manually, because it was.
+
+After: Setup takes 15 to 25 minutes. Template handles the repeatable elements. Results update automatically as scores are entered. Participants follow the live bracket link. The event looks consistent and professional.
+
+{{profile_block}}
+
+That before-and-after is not aspirational. It is the operational state of most tournament organizers who have been on Bracket Visuals for more than one event cycle.
+
+The gap is one properly set up template and one event to prove the system.
+
+Ready to close the gap? https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEQUENCE 4: HOT -->
+  <div class="sequence-section">
+    <div class="sequence-header">
+      <span class="sequence-badge badge-hot">Hot Path</span>
+      <span class="sequence-title">Hot Path Sequence — Score 80-100</span>
+      <span class="sequence-meta">4 emails &bull; Days 1-9</span>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">HOT-01</span>
+        <span class="email-subject">You are ready. Here's what to do first.</span>
+        <span class="email-day">Day 1</span>
+        <div class="email-tags"><span class="tag tag-callback">{{answer_callback_1}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: You are ready. Here's what to do first.
+
+Hey {{first_name}},
+
+Your quiz results were clear. You are running real events, you know what you need, and your current setup is not delivering it.
+
+{{answer_callback_1}}
+
+That specific context means the friction you are experiencing is not beginner friction. You know what a professional bracket setup looks like. You have just not had the right tool to build one.
+
+Here is the fastest path forward:
+
+1. Create your Bracket Visuals account (free to start)
+2. Build your first bracket using your preferred format
+3. Upload your logo and set your brand colors once
+4. Test the live embed or shareable link with your next event
+
+That sequence takes about an hour the first time. Every event after that starts with the template you just built.
+
+Start here: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">HOT-02</span>
+        <span class="email-subject">What a serious organizer's setup looks like on Bracket Visuals</span>
+        <span class="email-day">Day 3</span>
+        <div class="email-tags"><span class="tag tag-profile">{{profile_block}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: What a serious organizer's setup looks like on Bracket Visuals
+
+Hey {{first_name}},
+
+Let's skip the basics. You are already past them.
+
+Here is what a fully configured setup looks like for an organizer at your level: A saved template with your brand locked in. A participant import flow via CSV that turns a new event into a 10-minute operation. A live embed as an OBS browser source or a website widget. A multi-admin setup so results can be entered by co-organizers without your direct involvement.
+
+{{profile_block}}
+
+That setup runs on autopilot the day of your event. You focus on what only you can do. The bracket handles itself.
+
+If you have not set this up yet, your next event is a good deadline. The configuration takes an hour. The return is every event after that.
+
+Bracket Visuals: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">HOT-03</span>
+        <span class="email-subject">One thing worth knowing before your next event</span>
+        <span class="email-day">Day 6</span>
+        <div class="email-tags"></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: One thing worth knowing before your next event
+
+Hey {{first_name}},
+
+Short email today.
+
+If you are running a tournament in the next few weeks and you are still on a manual or free-tier bracket setup, this is the point where that becomes a real risk.
+
+Event days expose every weakness in your workflow. Manual score updates fall behind. Bracket errors in front of participants are hard to recover from professionally.
+
+The right time to switch is not when you need it. It is before you need it.
+
+Running a test bracket on Bracket Visuals this week gives you the confidence that comes from having actually used the tool before the event. That is worth more than any feature list.
+
+Start here: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">HOT-04</span>
+        <span class="email-subject">Last note from us — your organizer profile insight</span>
+        <span class="email-day">Day 9</span>
+        <div class="email-tags"><span class="tag tag-callback">{{answer_callback_2}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: Last note from us — your organizer profile insight
+
+Hey {{first_name}},
+
+This is the last email in your onboarding sequence.
+
+When you took the quiz, one of the features you flagged as most important was:
+
+{{answer_callback_2}}
+
+That specific feature is the reason most organizers at your level make the switch when they do. Not the full feature list. That one specific capability your current setup handles poorly or not at all.
+
+If you have already started on Bracket Visuals, great. You know where to find it.
+
+If you have not started yet, that feature is the right place to begin your evaluation. Build one bracket. Test that specific capability. Run one event. That is the whole ask.
+
+https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEQUENCE 5: RE-ENGAGEMENT -->
+  <div class="sequence-section">
+    <div class="sequence-header">
+      <span class="sequence-badge badge-reengage">Re-Engagement</span>
+      <span class="sequence-title">Re-Engagement Sequence — Post-Sequence</span>
+      <span class="sequence-meta">3 emails &bull; +3, +10, +17 days</span>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">REENGAGE-01</span>
+        <span class="email-subject">Still thinking about your tournament setup?</span>
+        <span class="email-day">+3 days</span>
+        <div class="email-tags"></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: Still thinking about your tournament setup?
+
+Hey {{first_name}},
+
+Quick check-in.
+
+It has been a while since you took the Bracket Visuals quiz. If you are still thinking about improving your tournament setup, we want to make it easy.
+
+Here is the simplest version of getting started: go to https://www.bracketvisuals.com/en, create a free account, and build one bracket. It takes about 15 minutes.
+
+You do not have to commit to anything. You do not have to import your entire participant history or configure custom branding on day one. Just build one bracket and see how the tool actually feels.
+
+Most organizers who do that do not go back to their old setup.
+
+If the timing is not right, no problem. Reply with "not yet" and we will check back in when you are closer to your next event.
+
+The Bracket Visuals Team
+https://www.bracketvisuals.com/en</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">REENGAGE-02</span>
+        <span class="email-subject">A new angle on your tournament setup</span>
+        <span class="email-day">+10 days</span>
+        <div class="email-tags"><span class="tag tag-profile">{{profile_block}}</span></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: A new angle on your tournament setup
+
+Hey {{first_name}},
+
+Let's try a different framing.
+
+You already know what your tournaments are missing. You have known for a while. The question is not "do I need a better bracket tool." The question is "when is the right time to switch."
+
+{{profile_block}}
+
+The organizers who make the switch before a major event consistently say the same thing afterward: they wish they had done it sooner. Not because the old tool failed, but because the new system freed up mental energy they did not realize they were spending on bracket administration.
+
+Event day is already high-pressure. Having one less thing to manage is worth a lot.
+
+Your next event is the right time. Not the event after that.
+
+Start here: https://www.bracketvisuals.com/en
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <span class="email-id">REENGAGE-03</span>
+        <span class="email-subject">Last one from us — what we want you to know</span>
+        <span class="email-day">+17 days</span>
+        <div class="email-tags"></div>
+        <span class="toggle-icon">&#9660;</span>
+      </div>
+      <div class="email-body">
+        <pre>Subject: Last one from us — what we want you to know
+
+Hey {{first_name}},
+
+This is the last email we will send as part of your quiz follow-up sequence.
+
+We want to leave you with the simplest possible case for Bracket Visuals:
+
+Every professional bracket you have ever seen, on a stream, at an esports event, on a league website, was built with a purpose-built tool. Not a spreadsheet. Not a free generator with a watermark.
+
+You are running real events. Your participants notice the production quality. Your sponsors, colleagues, or students notice the presentation. The bracket is the first thing people see when they look at your event.
+
+You can build that bracket for free, starting right now.
+
+https://www.bracketvisuals.com/en
+
+We will be here when you are ready.
+
+The Bracket Visuals Team</pre>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+function toggleEmail(header){
+  header.classList.toggle('active');
+  const body=header.nextElementSibling;
+  body.classList.toggle('open');
+}
+</script>
+</body>
+</html>

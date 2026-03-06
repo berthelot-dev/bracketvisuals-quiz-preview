@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Strategy — Bracket Visuals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0E1A;color:#F1F5F9;font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 20% 30%,rgba(0,207,255,0.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(99,102,241,0.06) 0%,transparent 50%);background-attachment:fixed}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+a{color:#00CFFF;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:840px;margin:0 auto;padding:48px 24px}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:#64748B;font-size:14px;margin-bottom:40px;transition:color 0.2s}
+.back-link:hover{color:#00CFFF;text-decoration:none}
+.page-header{margin-bottom:56px}
+.eyebrow{display:inline-block;padding:4px 12px;background:rgba(0,207,255,0.1);color:#00CFFF;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;border-radius:6px;border:1px solid rgba(0,207,255,0.2);margin-bottom:16px}
+.page-header h1{font-size:2.25rem;font-weight:700;color:#F1F5F9;letter-spacing:-0.02em;margin-bottom:12px}
+.page-header p{font-size:1rem;color:#94A3B8;max-width:600px}
+.section{margin-bottom:56px}
+.section h2{font-size:1.375rem;font-weight:700;color:#F1F5F9;margin-bottom:8px}
+.section .section-desc{font-size:14px;color:#64748B;margin-bottom:24px}
+.ad-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.ad-card-header{padding:16px 20px;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.ad-label{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:#F1F5F9}
+.ad-type-badge{font-size:11px;padding:3px 8px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em}
+.badge-google{background:rgba(16,185,129,0.12);color:#10B981;border:1px solid rgba(16,185,129,0.25)}
+.badge-fb{background:rgba(99,102,241,0.12);color:#818CF8;border:1px solid rgba(99,102,241,0.25)}
+.badge-hot{background:rgba(34,197,94,0.12);color:#22C55E;border:1px solid rgba(34,197,94,0.25)}
+.badge-warm{background:rgba(245,158,11,0.12);color:#F59E0B;border:1px solid rgba(245,158,11,0.25)}
+.badge-cold{background:rgba(96,165,250,0.12);color:#60A5FA;border:1px solid rgba(96,165,250,0.25)}
+.ad-body{padding:20px}
+.ad-field{margin-bottom:16px}
+.ad-field:last-child{margin-bottom:0}
+.field-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#64748B;margin-bottom:4px}
+.field-value{font-size:14px;color:#F1F5F9;background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);line-height:1.6}
+.field-value.mono{font-family:'JetBrains Mono',monospace;font-size:13px;color:#00CFFF}
+.ab-table{width:100%;border-collapse:collapse;margin-top:8px}
+.ab-table th{font-size:12px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.06em;padding:8px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.06)}
+.ab-table td{font-size:13px;color:#94A3B8;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top}
+.ab-table td:first-child{color:#F1F5F9;font-weight:500}
+.ab-table tr:last-child td{border-bottom:none}
+.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.platform-card{padding:14px 16px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:10px}
+.platform-card h4{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:#00CFFF;margin-bottom:6px}
+.platform-card ul{list-style:none;font-size:13px;color:#94A3B8}
+.platform-card ul li{padding:2px 0}
+.platform-card ul li::before{content:"— ";color:#64748B}
+@media(max-width:640px){.page-header h1{font-size:1.75rem}.platform-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">&#8592; Back to Preview Index</a>
+
+  <div class="page-header">
+    <div class="eyebrow">Ad Strategy</div>
+    <h1>Ad Variations and Testing Recommendations</h1>
+    <p>Google Ads, Facebook/Instagram variations, and A/B testing guidance for the Bracket Visuals quiz funnel. All copy aligned to the quiz landing page and brand voice.</p>
+  </div>
+
+  <!-- GOOGLE ADS -->
+  <div class="section">
+    <h2>Google Ads — 3 Responsive Search Ad Variations</h2>
+    <div class="section-desc">Target keywords: tournament bracket software, tournament organizer tool, esports bracket generator, bracket maker with logo. CPC range: $3-7. Use quiz landing page as destination URL.</div>
+
+    <div class="ad-card">
+      <div class="ad-card-header">
+        <span class="ad-label">Variation 1 — Professional Credibility Angle</span>
+        <span class="ad-type-badge badge-google">Google RSA</span>
+      </div>
+      <div class="ad-body">
+        <div class="ad-field"><div class="field-label">Headline 1</div><div class="field-value">Tournament Bracket Software</div></div>
+        <div class="ad-field"><div class="field-label">Headline 2</div><div class="field-value">Discover Your Organizer Style</div></div>
+        <div class="ad-field"><div class="field-label">Headline 3</div><div class="field-value">Live Updates. Custom Branding.</div></div>
+        <div class="ad-field"><div class="field-label">Description 1</div><div class="field-value">Stop rebuilding your bracket from scratch every event. Take a 2-minute quiz and get your personalized organizer profile — plus the exact features built for your setup.</div></div>
+        <div class="ad-field"><div class="field-label">Description 2</div><div class="field-value">Professional brackets for esports, leagues, corporate events, and schools. 5 organizer profiles. Free to start.</div></div>
+        <div class="ad-field"><div class="field-label">Best For</div><div class="field-value">Commercial intent keywords. Organizers already searching for bracket software.</div></div>
+      </div>
+    </div>
+
+    <div class="ad-card">
+      <div class="ad-card-header">
+        <span class="ad-label">Variation 2 — Live Event Confidence Angle</span>
+        <span class="ad-type-badge badge-google">Google RSA</span>
+      </div>
+      <div class="ad-body">
+        <div class="ad-field"><div class="field-label">Headline 1</div><div class="field-value">Live Tournament Brackets</div></div>
+        <div class="ad-field"><div class="field-label">Headline 2</div><div class="field-value">Auto-Updates. No Manual Work.</div></div>
+        <div class="ad-field"><div class="field-label">Headline 3</div><div class="field-value">Find Your Organizer Profile</div></div>
+        <div class="ad-field"><div class="field-label">Description 1</div><div class="field-value">Real-time bracket updates. Custom branding. OBS streaming overlay. Built for tournament organizers who cannot afford a bracket that breaks during the event.</div></div>
+        <div class="ad-field"><div class="field-label">Description 2</div><div class="field-value">Take the 2-minute quiz. Get your profile and the exact features built for your event type. Free to start.</div></div>
+        <div class="ad-field"><div class="field-label">Best For</div><div class="field-value">Broadcast Pro and hot-temperature segments. Searchers using "live" or "real-time" keywords.</div></div>
+      </div>
+    </div>
+
+    <div class="ad-card">
+      <div class="ad-card-header">
+        <span class="ad-label">Variation 3 — Time Savings / Efficiency Angle</span>
+        <span class="ad-type-badge badge-google">Google RSA</span>
+      </div>
+      <div class="ad-body">
+        <div class="ad-field"><div class="field-label">Headline 1</div><div class="field-value">Bracket Maker with Logo</div></div>
+        <div class="ad-field"><div class="field-label">Headline 2</div><div class="field-value">Set Up in Under 20 Minutes</div></div>
+        <div class="ad-field"><div class="field-label">Headline 3</div><div class="field-value">What Kind of Organizer Are You?</div></div>
+        <div class="ad-field"><div class="field-label">Description 1</div><div class="field-value">Saved templates, CSV import, live results, custom branding — everything a repeat organizer needs to stop rebuilding from scratch every event.</div></div>
+        <div class="ad-field"><div class="field-label">Description 2</div><div class="field-value">League commissioners, esports organizers, corporate event coordinators. Take the quiz and find your match. Free to start.</div></div>
+        <div class="ad-field"><div class="field-label">Best For</div><div class="field-value">League Commissioner and warm-temperature segments. "Bracket maker with logo" and "custom tournament bracket" keywords.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACEBOOK/INSTAGRAM ADS -->
+  <div class="section">
+    <h2>Facebook and Instagram Ads — 3 Hook Variations by Temperature</h2>
+    <div class="section-desc">All ads link to the quiz landing page. Use short-form video or static image with text overlay. Target: tournament organizers, esports event managers, gaming community managers, corporate event coordinators.</div>
+
+    <div class="ad-card">
+      <div class="ad-card-header">
+        <span class="ad-label">Hook 1 — Hot Audience (Retargeting / High Intent)</span>
+        <span class="ad-type-badge badge-hot">Hot</span>
+      </div>
+      <div class="ad-body">
+        <div class="ad-field"><div class="field-label">Primary Text (Feed)</div><div class="field-value">Your bracket is the face of your event. When it looks amateur, your audience notices before the first match starts.
+
+Take the 2-minute quiz to find your tournament organizer profile. Get specific features recommended for your exact event type.
+
+7 questions. Instant results. Free.</div></div>
+        <div class="ad-field"><div class="field-label">Headline</div><div class="field-value">What Kind of Tournament Organizer Are You?</div></div>
+        <div class="ad-field"><div class="field-label">Description</div><div class="field-value">Discover your organizer profile. Get personalized feature recommendations.</div></div>
+        <div class="ad-field"><div class="field-label">Creative Direction</div><div class="field-value">Before/after visual: amateur spreadsheet bracket vs. professional animated bracket with brand logo. Text overlay: "Your audience sees this first."</div></div>
+        <div class="ad-field"><div class="field-label">Audience</div><div class="field-value">Retargeting (website visitors), esports event organizer interests, Twitch streamer interests, gaming community manager job titles.</div></div>
+      </div>
+    </div>
+
+    <div class="ad-card">
+      <div class="ad-card-header">
+        <span class="ad-label">Hook 2 — Warm Audience (Lookalike / Interest-Based)</span>
+        <span class="ad-type-badge badge-warm">Warm</span>
+      </div>
+      <div class="ad-body">
+        <div class="ad-field"><div class="field-label">Primary Text (Feed)</div><div class="field-value">Still rebuilding your tournament bracket from scratch every single event?
+
+Most organizers who run 3 or more events per year are spending 20 to 40 hours annually on bracket setup alone. That time does not have to be manual.
+
+Take the Bracket Visuals quiz to find your organizer type. Get a free breakdown of what your setup is missing.
+
+2 minutes. No login required.</div></div>
+        <div class="ad-field"><div class="field-label">Headline</div><div class="field-value">Find Your Tournament Organizer Style</div></div>
+        <div class="ad-field"><div class="field-label">Description</div><div class="field-value">7 questions. 5 profiles. Your personalized bracket feature plan.</div></div>
+        <div class="ad-field"><div class="field-label">Creative Direction</div><div class="field-value">Time-lapse or split-screen: old manual setup (spreadsheet, sticky notes, stress) vs. fast Bracket Visuals setup. Text overlay: "6 hours vs. 20 minutes."</div></div>
+        <div class="ad-field"><div class="field-label">Audience</div><div class="field-value">Lookalike audience from email list. Interests: tournament software, league management, Discord communities, esports.</div></div>
+      </div>
+    </div>
+
+    <div class="ad-card">
+      <div class="ad-card-header">
+        <span class="ad-label">Hook 3 — Cold Audience (Awareness / Education)</span>
+        <span class="ad-type-badge badge-cold">Cold</span>
+      </div>
+      <div class="ad-body">
+        <div class="ad-field"><div class="field-label">Primary Text (Feed)</div><div class="field-value">Running your first tournament? Running your 50th?
+
+Either way, this 2-minute quiz tells you exactly which type of tournament organizer you are and which bracket features are built for your specific setup.
+
+Broadcast Pro. League Commissioner. Corporate Coordinator. Community Builder. Education Organizer.
+
+One of those is you. Take the quiz and find out which.</div></div>
+        <div class="ad-field"><div class="field-label">Headline</div><div class="field-value">Which Tournament Organizer Are You?</div></div>
+        <div class="ad-field"><div class="field-label">Description</div><div class="field-value">Free quiz. Instant results. No account required.</div></div>
+        <div class="ad-field"><div class="field-label">Creative Direction</div><div class="field-value">Grid of 5 organizer archetypes with brief descriptors. Animated transition to quiz start screen. Text overlay: "Which one is you?"</div></div>
+        <div class="ad-field"><div class="field-label">Audience</div><div class="field-value">Cold interest targeting: gaming, esports, sports leagues, HR/employee engagement, education. Broad age range 22-45.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A/B TESTING -->
+  <div class="section">
+    <h2>A/B Testing Recommendations</h2>
+    <div class="section-desc">Priority tests to run in order of expected impact on quiz completion rate and cost per lead.</div>
+
+    <div class="ad-card">
+      <div class="ad-body">
+        <table class="ab-table">
+          <thead>
+            <tr><th>Test</th><th>Variable A</th><th>Variable B</th><th>Priority</th><th>Why It Matters</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Landing page headline</td><td>"Find Your Tournament Organizer Style"</td><td>"What Kind of Tournament Organizer Are You?"</td><td>High</td><td>Question-format headlines typically see higher click-to-start rates than statement headlines</td></tr>
+            <tr><td>Quiz CTA button</td><td>"Find My Organizer Profile"</td><td>"Start the 2-Minute Quiz"</td><td>High</td><td>Outcome-focused vs. action-focused CTAs perform differently by audience temperature</td></tr>
+            <tr><td>Email capture headline</td><td>"Your Organizer Profile Is Ready"</td><td>"One More Step — See Your Full Results"</td><td>Medium</td><td>Tests value framing vs. progress framing on email capture conversion</td></tr>
+            <tr><td>Ad hook format</td><td>Before/after visual (professional vs. amateur bracket)</td><td>Social proof quote from similar organizer type</td><td>Medium</td><td>Problem visualization vs. social proof: both work, proportions vary by audience</td></tr>
+            <tr><td>Q1 card order</td><td>Esports first (highest score answer at top)</td><td>Random order</td><td>Low</td><td>Order effects on card selection can skew profile distribution if left unmonitored</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECOMMENDED TARGETING -->
+  <div class="section">
+    <h2>Recommended Ad Targeting by Organizer Type</h2>
+    <div class="platform-grid">
+      <div class="platform-card">
+        <h4>Broadcast Pro Targeting</h4>
+        <ul>
+          <li>Twitch and YouTube channel management interests</li>
+          <li>OBS Studio users</li>
+          <li>Esports event production job titles</li>
+          <li>Gaming content creator communities</li>
+        </ul>
+      </div>
+      <div class="platform-card">
+        <h4>League Commissioner Targeting</h4>
+        <ul>
+          <li>Sports league management interests</li>
+          <li>Discord community manager roles</li>
+          <li>Amateur sports association groups</li>
+          <li>Gaming league administrator pages</li>
+        </ul>
+      </div>
+      <div class="platform-card">
+        <h4>Corporate Event Coordinator Targeting</h4>
+        <ul>
+          <li>HR manager and employee engagement job titles</li>
+          <li>Corporate events planning interests</li>
+          <li>March Madness / office pool seasonal interest</li>
+          <li>LinkedIn by company size (50-500 employees)</li>
+        </ul>
+      </div>
+      <div class="platform-card">
+        <h4>Community Builder Targeting</h4>
+        <ul>
+          <li>Discord server administrator interests</li>
+          <li>Gaming community organizer groups</li>
+          <li>Local gaming club and LAN event pages</li>
+          <li>Fighting game community (FGC) interests</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

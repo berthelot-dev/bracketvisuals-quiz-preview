@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bracket Visuals — Quiz Funnel Package</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: #0A0E1A;
+    background-image:
+      radial-gradient(ellipse at 20% 30%, rgba(0, 207, 255, 0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 85%, rgba(0, 207, 255, 0.04) 0%, transparent 50%);
+    background-attachment: fixed;
+    color: #F1F5F9;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* Background grid overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    padding: 5px 14px;
+    background: rgba(0, 207, 255, 0.1);
+    color: #00CFFF;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 207, 255, 0.25);
+    margin-bottom: 20px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #F1F5F9;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .header h1 span {
+    color: #00CFFF;
+  }
+
+  .header p {
+    font-size: 1rem;
+    color: #94A3B8;
+    max-width: 520px;
+    margin: 0 auto 28px;
+    line-height: 1.7;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #64748B;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .meta-chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00CFFF;
+    flex-shrink: 0;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 207, 255, 0.3), transparent);
+    margin-bottom: 56px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #64748B;
+    margin-bottom: 24px;
+  }
+
+  /* ── GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    display: block;
+    position: relative;
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    padding: 28px;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color 0.25s ease,
+      background 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+    overflow: hidden;
+  }
+
+  /* Top shimmer line */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 30%,
+      rgba(0, 207, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0.08) 70%,
+      transparent 100%
+    );
+    transition: opacity 0.25s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(0, 207, 255, 0.4);
+    background: rgba(0, 207, 255, 0.04);
+    transform: translateY(-3px);
+    box-shadow:
+      0 8px 32px rgba(0, 207, 255, 0.12),
+      0 2px 8px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+  }
+
+  .card:hover::before {
+    opacity: 1;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 207, 255, 0.4) 50%,
+      transparent 100%
+    );
+  }
+
+  .card-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(0, 207, 255, 0.1);
+    border: 1px solid rgba(0, 207, 255, 0.2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #00CFFF;
+    margin-bottom: 16px;
+  }
+
+  .card-icon {
+    font-size: 22px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: #F1F5F9;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    transition: color 0.2s ease;
+  }
+
+  .card:hover .card-title {
+    color: #00CFFF;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    color: #64748B;
+    line-height: 1.6;
+  }
+
+  .card-arrow {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    color: rgba(0, 207, 255, 0);
+    font-size: 16px;
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+
+  .card:hover .card-arrow {
+    color: #00CFFF;
+    transform: translate(3px, -3px);
+  }
+
+  .card-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(99, 102, 241, 0.12);
+    color: #818CF8;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+  }
+
+  .card-tag.strategy {
+    background: rgba(245, 158, 11, 0.12);
+    color: #F59E0B;
+    border-color: rgba(245, 158, 11, 0.2);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    margin-top: 72px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .footer p {
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.6;
+  }
+
+  .footer a {
+    color: #00CFFF;
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .header h1 { font-size: 1.75rem; }
+    .container { padding: 40px 16px 60px; }
+    .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+    .card { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="eyebrow">Client Preview Package</div>
+    <h1>Bracket Visuals<br><span>Quiz Funnel Package</span></h1>
+    <p>Complete quiz funnel build for bracketvisuals.com. Review all deliverables below before deployment.</p>
+    <div class="header-meta">
+      <div class="meta-chip"><span class="meta-chip-dot"></span>9 documents</div>
+      <div class="meta-chip"><span class="meta-chip-dot"></span>5 organizer profiles</div>
+      <div class="meta-chip"><span class="meta-chip-dot"></span>26 email sequences</div>
+      <div class="meta-chip"><span class="meta-chip-dot"></span>Vercel-ready deploy</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">Funnel Documentation</div>
+  <div class="cards-grid">
+
+    <!-- Card 1: Walkthrough -->
+    <a href="walkthrough.html" class="card">
+      <span class="card-number">01</span>
+      <div class="card-title">Quiz Funnel Walkthrough</div>
+      <p class="card-desc">Full overview of the quiz funnel flow, scoring model, 5 organizer profiles, results archetype, and deployment architecture. Start here.</p>
+      <span class="card-arrow">&#8599;</span>
+    </a>
+
+    <!-- Card 2: Research -->
+    <a href="../client/research.html" class="card">
+      <span class="card-number">02</span>
+      <div class="card-title">Research &amp; Market Analysis</div>
+      <p class="card-desc">Market positioning, competitor analysis, target audience segments, and the research foundation powering the quiz strategy.</p>
+      <span class="card-arrow">&#8599;</span>
+    </a>
+
+    <!-- Card 3: Email Sequences -->
+    <a href="email-sequences.html" class="card">
+      <span class="card-number">03</span>
+      <div class="card-title">Email Sequences</div>
+      <p class="card-desc">All 26 emails across 5 sequences: Welcome, Cold Nurture, Warm Activation, Hot Path, and Re-Engagement. Expandable preview of every email body.</p>
+      <span class="card-arrow">&#8599;</span>
+    </a>
+
+    <!-- Card 4: Quiz Copy Explainer -->
+    <a href="quiz-copy-explainer.html" class="card">
+      <span class="card-number">04</span>
+      <div class="card-title">Quiz Copy Explainer</div>
+      <p class="card-desc">Full breakdown of every copy decision: landing page headline, quiz questions, answer framing, result profiles, and email subject lines — with rationale.</p>
+      <span class="card-arrow">&#8599;</span>
+    </a>
+
+    <!-- Card 5: Content Blocks Explainer -->
+    <a href="content-blocks-explainer.html" class="card">
+      <span class="card-number">05</span>
+      <div class="card-title">Content Blocks Explainer</div>
+      <p class="card-desc">How the email personalization system works: profile blocks, answer callbacks, and the Supabase content block table that powers layered email customization.</p>
+      <span class="card-arrow">&#8599;</span>
+    </a>
+
+    <!-- Card 6: Ways to Grow -->
+    <a href="ways-to-grow.html" class="card">
+      <span class="card-number">06</span>
+      <div class="card-title">Ways to Grow</div>
+      <p class="card-desc">Included features in the build package plus available growth add-ons: retainer tiers, A/B testing, additional sequences, and funnel optimization services.</p>
+      <span class="card-arrow">&#8599;</span>
+    </a>
+
+    <!-- Card 7: Ad Strategy -->
+    <a href="ad-strategy.html" class="card">
+      <span class="card-number">07</span>
+      <div class="card-title">Ad Strategy</div>
+      <div class="card-tag strategy">Strategy Pack</div>
+      <p class="card-desc">Google, Facebook, and Instagram ad variations written for the quiz funnel. Hot, warm, and cold audience targeting with copy for each temperature segment.</p>
+      <span class="card-arrow">&#8599;</span>
+    </a>
+
+    <!-- Card 8: Social Content Calendar -->
+    <a href="social-content.html" class="card">
+      <span class="card-number">08</span>
+      <div class="card-title">Social Content Calendar</div>
+      <div class="card-tag strategy">Strategy Pack</div>
+      <p class="card-desc">30-day social content calendar with post themes, hooks, and platform-specific guidance for LinkedIn, Twitter/X, and community channels to drive quiz traffic.</p>
+      <span class="card-arrow">&#8599;</span>
+    </a>
+
+    <!-- Card 9: Sales Scripts -->
+    <a href="sales-scripts.html" class="card">
+      <span class="card-number">09</span>
+      <div class="card-title">Sales Scripts</div>
+      <div class="card-tag strategy">Strategy Pack</div>
+      <p class="card-desc">Hot, warm, and cold conversation frameworks for follow-up calls and DMs. Objection handling and closing language tailored to each organizer profile.</p>
+      <span class="card-arrow">&#8599;</span>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    <p>
+      Built for <a href="https://www.bracketvisuals.com/en" target="_blank" rel="noopener">Bracket Visuals</a> &mdash;
+      Quiz Funnel Package &mdash; 2026-03-06<br>
+      Deploy to Vercel after connecting Supabase. See <code>deploy/README.md</code> for setup instructions.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
